@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Jazz guitar from zero</title>
-<meta name="claude:search" content="An interactive jazz guitar practice course in eight levels, from first shell chords to advanced substitutions. Tap chord diagrams to hear each note, play backing loops with bass and hi-hat, and tick off five-minute practice missions. Styled like a blue record sleeve with bold condensed type. Also a jazz chord trainer, ii V I practice tool, guitar lesson app.">
+<meta name="claude:search" content="An interactive jazz guitar practice course in eight levels, from first shell chords to advanced substitutions. It opens with a step by step shell voicings section and a tune finder that shows any song's chords as shell shapes. Tap chord diagrams to hear each note, play backing loops with bass and hi-hat, and tick off five-minute practice missions. Styled like a blue record sleeve with bold condensed type. Also a jazz chord trainer, ii V I practice tool, guitar lesson app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -126,6 +126,39 @@ svg .lab{fill:var(--soft);font:600 11px var(--body)}
 .navrow button:hover{background:var(--ink);color:var(--paper)}
 .foot{color:var(--soft);font-size:13px;margin-top:22px}
 
+.steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px}
+.steps button{flex:0 0 auto;display:flex;gap:8px;align-items:baseline;background:none;border:1px solid var(--line);border-radius:4px;padding:8px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.steps button b{font-family:var(--display);font-weight:900;font-size:18px;color:var(--soft)}
+.steps button[aria-current="true"]{border-color:var(--blue);background:var(--blue);color:var(--paper)}
+.steps button[aria-current="true"] b{color:var(--paper)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:none;border:1px solid var(--line);border-radius:4px;padding:8px 14px;font-family:var(--display);font-weight:700;font-size:21px;line-height:1.1;min-width:52px}
+.seg button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.seg.small button{font-family:var(--body);font-size:15px;font-weight:600;padding:8px 10px;min-width:44px}
+.morph{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.tip{background:var(--card);border-left:5px solid var(--hot);border-radius:4px;padding:10px 14px;font-weight:600;max-width:65ch}
+.pair{display:flex;flex-wrap:wrap;gap:12px}
+.pair figure{margin:0;display:flex;flex-direction:column;gap:6px;align-items:center}
+.pair figcaption{font-size:13px;color:var(--soft);font-weight:600}
+.field{display:flex;flex-direction:column;gap:6px;max-width:520px}
+.field label{font-weight:700}
+.field input,.field textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600}
+.chips button.on{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.chips button:hover{border-color:var(--blue)}
+.songs{display:flex;flex-direction:column;gap:12px}
+.grp{display:flex;flex-direction:column;gap:6px}
+.lv{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);display:flex;gap:8px;align-items:baseline}
+.lv b{font-family:var(--display);font-size:20px;font-weight:900;color:var(--hot);letter-spacing:0}
+.yt{display:flex;flex-wrap:wrap;gap:8px}
+.yt a{display:inline-flex;align-items:center;min-height:42px;padding:8px 14px;border:1px solid var(--ink);border-radius:4px;color:var(--ink);font-weight:700;text-decoration:none}
+.yt a:hover{background:var(--ink);color:var(--paper)}
+details.own{max-width:65ch}
+details.own summary{cursor:pointer;font-weight:700;padding:6px 0}
+details.own .field{margin-top:8px}
+.err{color:var(--hot);font-weight:600}
+.credit{max-width:1120px;margin:0 auto;padding:0 20px 16px;color:var(--soft);font-size:12px}
 .timer{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--paper);padding:12px 20px;display:none;z-index:5}
 .timer.show{display:block}
 .timer-in{max-width:1120px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
@@ -163,6 +196,12 @@ svg .lab{fill:var(--soft);font:600 11px var(--body)}
   .navrow button{min-height:44px}
   .timer{padding:10px 16px max(10px,env(safe-area-inset-bottom))}
   .timer .clock{font-size:34px}
+  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pair .chord{width:100%}
+  .morph .chord{width:min(100%,220px)}
+  .steps button{min-height:42px}
+  .seg button{min-height:44px}
+  .chips button{min-height:40px}
   .timer button{min-height:42px}
 }
 button,svg .dot,input,select,label{touch-action:manipulation}
@@ -193,6 +232,8 @@ svg .dot{-webkit-tap-highlight-color:transparent}
   <main id="main"></main>
 </div>
 
+<p class="credit">Guitar and bass samples: FluidR3 GM soundfont, CC BY 3.0, via midi-js-soundfonts.</p>
+
 <div class="timer" id="timer" role="status">
   <div class="timer-in">
     <span class="clock" id="clock">5:00</span>
@@ -211,10 +252,11 @@ const LETTER={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 const FORMULA={
   'maj7':[0,4,7,11],'7':[0,4,7,10],'m7':[0,3,7,10],'m7b5':[0,3,6,10],'dim7':[0,3,6,9],
   '9':[0,4,7,10,2],'13':[0,4,7,10,2,9],'6/9':[0,4,7,9,2],'m9':[0,3,7,10,2],'maj9':[0,4,7,11,2],
-  '7b9':[0,4,7,10,1],'7#9':[0,4,7,10,3],'7b13':[0,4,7,10,8],'7alt':[0,4,10,1,3,6,8],'m11':[0,3,7,10,2,5]
+  '7b9':[0,4,7,10,1],'7#9':[0,4,7,10,3],'7b13':[0,4,7,10,8],'7alt':[0,4,10,1,3,6,8],'m11':[0,3,7,10,2,5],
+  '6':[0,4,7,9],'m6':[0,3,7,9],'mMaj7':[0,3,7,11],'7sus':[0,5,7,10]
 };
 const IVL=['R','♭9','9','♭3','3','11','♭5','5','♭13','13','♭7','7'];
-const IVL_WORD={'R':'the root','3':'the 3rd','♭3':'the minor 3rd','5':'the 5th','♭5':'the flat 5th','7':'the major 7th','♭7':'the flat 7th','𝄫7':'the diminished 7th','9':'the 9th','♭9':'the flat 9th','♯9':'the sharp 9th','11':'the 11th','13':'the 13th','♭13':'the flat 13th','6':'the 6th'};
+const IVL_WORD={'R':'the root','3':'the 3rd','♭3':'the minor 3rd','5':'the 5th','♭5':'the flat 5th','7':'the major 7th','♭7':'the flat 7th','𝄫7':'the diminished 7th','9':'the 9th','♭9':'the flat 9th','♯9':'the sharp 9th','11':'the 11th','13':'the 13th','♭13':'the flat 13th','6':'the 6th','4':'the 4th'};
 const SHARP_ROOTS=[7,2,9,4,11,6,1];
 
 function parseChord(name){
@@ -230,7 +272,8 @@ function intervalLabel(q,semis){
   const f=FORMULA[q];
   if(semis===3&&f.includes(4))return '♯9';
   if(semis===9&&q==='dim7')return '𝄫7';
-  if(semis===9&&q==='6/9')return '6';
+  if(semis===9&&(q==='6/9'||q==='6'||q==='m6'))return '6';
+  if(semis===5&&q==='7sus')return '4';
   return IVL[semis];
 }
 const ALL=[];
@@ -260,7 +303,7 @@ function validate(c){
   const f=FORMULA[c.q]; if(!f)return 'unknown quality '+c.q;
   for(const n of c.notes)if(!f.includes(n.semis))return c.name+': '+n.name+' is not in the chord';
   if(!c.notes.some(n=>n.semis===0))return c.name+': no root';
-  const third=f.includes(4)?4:3;
+  const third=f.includes(4)?4:f.includes(3)?3:5;
   if(!c.notes.some(n=>n.semis===third))return c.name+': no 3rd';
   return null;
 }
@@ -282,6 +325,144 @@ function lickTab(notes){
   }
   return rows.map(r=>r+'|').join('\n');
 }
+
+// ---------- shells for any chord symbol ----------
+// Every chord symbol is reduced to one of nine shell types. str = 6 (root on low E) or 5 (root on A), f = root fret.
+function shellFrets(type,str,f){
+  const E={'maj7':[f,-1,f+1,f+1,-1,-1],'7':[f,-1,f,f+1,-1,-1],'m7':[f,-1,f,f,-1,-1],'6':[f,-1,f-1,f+1,-1,-1],'m6':[f,-1,f-1,f,-1,-1],
+    'mMaj7':[f,-1,f+1,f,-1,-1],'7sus':[f,-1,f,f+2,-1,-1],'m7b5':[f,-1,f,f,f-1,-1],'dim7':[f,f+1,f-1,f,-1,-1]};
+  const A={'maj7':[-1,f,f-1,f+1,-1,-1],'7':[-1,f,f-1,f,-1,-1],'m7':[-1,f,f-2,f,-1,-1],'6':[-1,f,f-1,f-1,-1,-1],'m6':[-1,f,f-2,f-1,-1,-1],
+    'mMaj7':[-1,f,f-2,f+1,-1,-1],'7sus':[-1,f,f,f,-1,-1],'m7b5':[-1,f,f+1,f,f+1,-1],'dim7':[-1,f,f+1,f-1,f+1,-1]};
+  return (str===6?E:A)[type];
+}
+function parseSymbol(sym){
+  const m=/^([A-G])([b#♭♯]?)([^/]*)/.exec(String(sym).trim());
+  if(!m)return null;
+  const acc=m[2]==='♭'?'b':m[2]==='♯'?'#':m[2];
+  const s=m[3].replace(/♭/g,'b').replace(/♯/g,'#').replace(/[\s()]/g,'');
+  let type;
+  if(/^(m|min|mi|-)(7|9|11)?(b5|-5)/.test(s)||/^ø/.test(s))type='m7b5';
+  else if(/^(dim|o|°)/.test(s))type='dim7';
+  else if(/^(m|min|mi|-)(maj|M|Δ|\^)/.test(s))type='mMaj7';
+  else if(/^(maj|ma|M|Δ|\^)/.test(s))type='maj7';
+  else if(/^(m|min|mi|-)/.test(s))type=/^(m|min|mi|-)6/.test(s)?'m6':'m7';
+  else if(/sus/.test(s))type='7sus';
+  else if(s===''||/^(6|add|2)/.test(s))type='6';
+  else if(/^(7|9|11|13|alt|\+|aug)/.test(s))type='7';
+  else return null;
+  const root=(LETTER[m[1]]+(acc==='b'?-1:acc==='#'?1:0)+12)%12;
+  const show=m[1]+(acc==='b'?'♭':acc==='#'?'♯':'')+s.replace(/b/g,'♭').replace(/#/g,'♯');
+  return {root,rootName:m[1]+acc,type,show};
+}
+function shellOptions(p){
+  const out=[];
+  for(const str of [6,5]){
+    const base=(p.root-(str===6?4:9)+12)%12;
+    for(const f of [base,base+12]){
+      const hi=shellFrets(p.type,str,f+24),fr=hi.map(x=>x===-1?-1:x-24);
+      if(f<=11&&hi.every(x=>x===-1||x-24>=1))out.push({str,f,fr});
+    }
+  }
+  return out;
+}
+const SHELL_CACHE={};
+function shellChord(p,o){
+  const k=p.rootName+'|'+p.type+'|'+o.str+'|'+o.f;
+  const base=SHELL_CACHE[k]||(SHELL_CACHE[k]=ch(p.rootName+p.type,o.fr));
+  return Object.assign({},base,{show:p.show,str:o.str,fret:o.f,type:p.type});
+}
+// Pick E-string or A-string shapes for a whole tune so the hand moves as little as possible.
+function shellPlan(parsed){
+  const opts=parsed.map(shellOptions),n=parsed.length;
+  if(!n)return [];
+  const cost=[],back=[];
+  for(let i=0;i<n;i++){
+    cost.push([]);back.push([]);
+    opts[i].forEach((o,j)=>{
+      const here=o.f*.15;
+      if(i===0){cost[i][j]=here;back[i][j]=-1;return;}
+      let best=Infinity,bj=0;
+      opts[i-1].forEach((q,k)=>{const c=cost[i-1][k]+Math.abs(q.f-o.f);if(c<best){best=c;bj=k;}});
+      cost[i][j]=best+here;back[i][j]=bj;
+    });
+  }
+  let j=cost[n-1].indexOf(Math.min(...cost[n-1]));
+  const pick=[];
+  for(let i=n-1;i>=0;i--){pick[i]=opts[i][j];j=back[i][j];}
+  return parsed.map((p,i)=>shellChord(p,pick[i]));
+}
+function parseBars(text){
+  return String(text).split(/[|\n]+/).map(b=>b.trim()).filter(Boolean).map(b=>b.split(/[\s,]+/).filter(Boolean).slice(0,4));
+}
+// Which chord of a bar sounds on beat k (0-3).
+function chordAtBeat(n,k){return n<=1?0:n===2?(k<2?0:1):n===3?[0,0,1,2][k]:Math.min(k,n-1);}
+function rpt(s,n){return Array(n).fill(s).join(' | ');}
+const SD_A='Dm7 G7 | Dm7 G7 | Em7 A7 | Em7 A7 | Am7 D7 | Abm7 Db7 | Cmaj7 | ';
+const AT_A='C6 | C6 | D7 | D7 | Dm7 | G7 | C6 | ';
+const IP_A='Fmaj7 | Fmaj7 | G7 | G7 | Gm7 | Gb7 | Fmaj7 | Gb7';
+const RC_A='Bbmaj7 G7 | Cm7 F7 | Dm7 G7 | Cm7 F7 | Fm7 Bb7 | Ebmaj7 Edim7 | ';
+const AL_A='Cm7 | F7 | Bbmaj7 | Ebmaj7 | Am7b5 | D7b9 | Gm6 | Gm6';
+const FM_A='Am7 | Dm7 | G7 | Cmaj7 | Fmaj7 | Bm7b5 | E7 | Am7 A7 | Dm7 | G7 | ';
+const SF_A='Fm7 | Fm7 | Eb7 | Eb7 | Db7 | C7 | Fm7 | Fm7';
+const MV_A=rpt('D7sus',4)+' | '+rpt('F7sus',4);
+const PE_A='Cm7 | F7 | Bb6 | Bb6 | Cm7 | F7 | Bb6 | Bb6';
+const HR_A='Gm7 C7 | Gm7 C7 | Gm7 C7 | Gm7 C7 | F6 | F6 | Gm7 C7 | F6';
+const PU_A='Am7 D7 | Gmaj7 | Am7 D7 | Gmaj7';
+const MI_A='Ebmaj7 | Bbm7 Eb7 | Abmaj7 | Abm7 Db7 | Ebmaj7 Cm7 | Fm7 Bb7 | ';
+const MJ_A='Fmaj7 | F#dim7 | Gm7 | C7 | Am7 | Dm7 | ';
+const TW_A='Ebmaj7 | Ebmaj7 | Dm7b5 | G7 | Cm7 | Cm7 | Bbm7 | Eb7 | Abmaj7 | Db7 | Ebmaj7 | ';
+const HM_A='Gmaj7 | Gmaj7 | Gm7 | C7 | Fmaj7 | Fmaj7 | Fm7 | Bb7 | Ebmaj7 | Am7b5 D7 | ';
+const JF_A='Cmaj7 | Cmaj7 | Cm7 | F7 | Gmaj7 | Gmaj7 | Bbm7 | Eb7 | Am7 | D7 | Bm7 | Em7 | ';
+const NT_A='Eb7 | Dm6 | Eb7 | Dm6 | Eb7 | Dm6 | Em7b5 A7 | Dm6';
+const CF_A='Fmaj7 | Em7b5 A7 | Dm7 G7 | Cm7 F7 | Bb7 | Am7 D7 | ';
+const CK_A='Bbmaj7 | Bbmaj7 | Fm7 | Bb7 | Ebmaj7 | Ebmaj7 | Ebm7 | Ab7 | Bbmaj7 | Bbmaj7 | C7 | C7 | ';
+const DIFF=['','Easiest','Easy','Medium','Hard','Hardest'];
+// d = difficulty 1 to 5 (few chords and one key = 1, fast key changes = 5). yt = a well known recording to search for.
+const SONGS=[
+ {t:'So What',d:1,key:'D Dorian',tempo:132,yt:'So What Miles Davis',aka:'Impressions',bars:rpt('Dm7',16)+' | '+rpt('Ebm7',8)+' | '+rpt('Dm7',8)},
+ {t:'Cantaloupe Island',d:1,key:'F minor',tempo:104,yt:'Cantaloupe Island Herbie Hancock',bars:rpt('Fm7',4)+' | '+rpt('Db7',4)+' | '+rpt('Dm7',4)+' | '+rpt('Fm7',4)},
+ {t:'Watermelon Man',d:1,key:'F',tempo:108,yt:'Watermelon Man Herbie Hancock',bars:rpt('F7',4)+' | Bb7 | Bb7 | F7 | F7 | C7 | Bb7 | C7 | Bb7 | C7 | Bb7 | F7 | F7'},
+ {t:'C Jam Blues',d:1,key:'C',tempo:120,yt:'C Jam Blues Duke Ellington',bars:'C7 | F7 | C7 | C7 | F7 | F7 | C7 | C7 | Dm7 | G7 | C7 | Dm7 G7'},
+ {t:'Freddie Freeloader',d:1,key:'B♭',tempo:120,yt:'Freddie Freeloader Miles Davis',bars:rpt('Bb7',4)+' | Eb7 | Eb7 | Bb7 | Bb7 | F7 | Eb7 | Ab7 | Ab7'},
+ {t:'Blue Monk',d:1,key:'B♭',tempo:104,yt:'Blue Monk Thelonious Monk',bars:'Bb7 | Eb7 | Bb7 | Bb7 | Eb7 | Edim7 | Bb7 | Bb7 | F7 | F7 | Bb7 | F7'},
+ {t:'Minor blues in C',d:1,key:'C minor',tempo:104,yt:'Mr. P.C. John Coltrane',aka:'Mr. P.C.',bars:'Cm7 | Fm7 | Cm7 | Cm7 | Fm7 | Fm7 | Cm7 | Cm7 | Ab7 | G7 | Cm7 | Dm7b5 G7'},
+ {t:'Maiden Voyage',d:1,key:'D',tempo:112,yt:'Maiden Voyage Herbie Hancock',bars:MV_A+' | '+MV_A+' | '+rpt('Eb7sus',4)+' | '+rpt('Dbm7',4)+' | '+MV_A},
+ {t:'Jazz blues in F',d:2,key:'F',tempo:104,yt:'Billie\'s Bounce Charlie Parker',aka:'Billie\'s Bounce, Now\'s the Time, Straight No Chaser, Au Privave, Bags\' Groove',bars:'F7 | Bb7 | F7 | Cm7 F7 | Bb7 | Bdim7 | F7 | Am7 D7 | Gm7 | C7 | F7 D7 | Gm7 C7'},
+ {t:'Jazz blues in B♭',d:2,key:'B♭',tempo:104,yt:'Tenor Madness Sonny Rollins',aka:'Tenor Madness, Sonnymoon for Two, Bb blues',bars:'Bb7 | Eb7 | Bb7 | Fm7 Bb7 | Eb7 | Edim7 | Bb7 | Dm7 G7 | Cm7 | F7 | Bb7 G7 | Cm7 F7'},
+ {t:'Blue Bossa',d:2,key:'C minor',tempo:120,yt:'Blue Bossa Joe Henderson',bars:'Cm7 | Cm7 | Fm7 | Fm7 | Dm7b5 | G7 | Cm7 | Cm7 | Ebm7 | Ab7 | Dbmaj7 | Dbmaj7 | Dm7b5 | G7 | Cm7 | Dm7b5 G7'},
+ {t:'Summertime',d:2,key:'A minor',tempo:92,yt:'Summertime Ella Fitzgerald Louis Armstrong',bars:'Am7 | E7 | Am7 | Am7 | Dm7 | Dm7 | Bm7b5 | E7 | Am7 | E7 | Am7 | D7 | Cmaj7 Am7 | Bm7b5 E7 | Am7 | Bm7b5 E7'},
+ {t:'Minor Swing',d:2,key:'A minor',tempo:132,yt:'Minor Swing Django Reinhardt',bars:'Am6 | Am6 | Dm6 | Dm6 | E7 | E7 | Am6 | Am6 | Dm6 | Dm6 | Am6 | Am6 | E7 | E7 | Am6 | E7'},
+ {t:'Perdido',d:2,key:'B♭',tempo:132,yt:'Perdido Duke Ellington',bars:PE_A+' | '+PE_A+' | D7 | D7 | G7 | G7 | C7 | C7 | F7 | F7 | '+PE_A},
+ {t:'Honeysuckle Rose',d:2,key:'F',tempo:126,yt:'Honeysuckle Rose Fats Waller',aka:'Scrapple from the Apple',bars:HR_A+' | '+HR_A+' | F7 | F7 | Bb6 | Bb6 | G7 | G7 | C7 | C7 | '+HR_A},
+ {t:'Mack the Knife',d:2,key:'B♭',tempo:126,yt:'Mack the Knife Ella Fitzgerald',bars:'Bb6 | Bb6 | Cm7 | F7 | Cm7 | F7 | Bb6 | Bb6 | Gm7 | Gm7 | Cm7 | Cm7 | F7 | F7 | Bb6 | Bb6'},
+ {t:'Song for My Father',d:2,key:'F minor',tempo:116,yt:'Song for My Father Horace Silver',bars:SF_A+' | '+SF_A+' | Eb7 | Eb7 | Fm7 | Fm7 | Eb7 Db7 | C7 | Fm7 | Fm7'},
+ {t:'Pent Up House',d:2,key:'G',tempo:132,yt:'Pent Up House Sonny Rollins',bars:PU_A+' | '+PU_A+' | Dm7 | G7 | Cm7 | F7 | '+PU_A},
+ {t:'Autumn Leaves',d:2,key:'G minor',tempo:110,yt:'Autumn Leaves Cannonball Adderley',bars:AL_A+' | '+AL_A+' | Am7b5 | D7b9 | Gm6 | Gm6 | Cm7 | F7 | Bbmaj7 | Ebmaj7 | Am7b5 | D7b9 | Gm7 C7 | Fm7 Bb7 | Ebmaj7 | D7b9 | Gm6 | Gm6'},
+ {t:'Fly Me to the Moon',d:3,key:'C',tempo:112,yt:'Fly Me to the Moon Frank Sinatra',bars:FM_A+'Cmaj7 | Em7 A7 | Dm7 | G7 | Cmaj7 | Bm7b5 E7 | '+FM_A+'Em7 | A7 | Dm7 | G7 | C6 | Bm7b5 E7'},
+ {t:'All of Me',d:3,key:'C',tempo:120,yt:'All of Me Billie Holiday',bars:'C6 | C6 | E7 | E7 | A7 | A7 | Dm7 | Dm7 | E7 | E7 | Am7 | Am7 | D7 | D7 | Dm7 | G7 | C6 | C6 | E7 | E7 | A7 | A7 | Dm7 | Dm7 | F6 | Fm6 | Cmaj7 Em7 | A7 | Dm7 | G7 | C6 Ebdim7 | Dm7 G7'},
+ {t:'Take the A Train',d:3,key:'C',tempo:132,yt:'Take the A Train Duke Ellington',bars:AT_A+'Dm7 G7 | '+AT_A+'Gm7 C7 | '+rpt('Fmaj7',4)+' | D7 | D7 | Dm7 | G7 | '+AT_A+'Dm7 G7'},
+ {t:'Satin Doll',d:3,key:'C',tempo:112,yt:'Satin Doll Duke Ellington',bars:SD_A+'Em7 A7 | '+SD_A+'Cmaj7 | Gm7 C7 | Gm7 C7 | Fmaj7 | Fmaj7 | Am7 D7 | Am7 D7 | G7 | G7 | '+SD_A+'Em7 A7'},
+ {t:'St. Thomas',d:3,key:'C',tempo:132,yt:'St. Thomas Sonny Rollins',bars:'C6 | Em7 A7 | Dm7 G7 | C6 | C6 | Em7 A7 | Dm7 G7 | C6 | Em7b5 | A7 | Dm7 | G7 | C6 C7 | F6 F#dim7 | C6 G7 | C6'},
+ {t:'Tune Up',d:3,key:'D',tempo:132,yt:'Tune Up Miles Davis',bars:'Em7 | A7 | Dmaj7 | Dmaj7 | Dm7 | G7 | Cmaj7 | Cmaj7 | Cm7 | F7 | Bbmaj7 | Bbmaj7 | Em7 | F7 | Bbmaj7 | Em7 A7'},
+ {t:'Lady Bird',d:3,key:'C',tempo:132,yt:'Lady Bird Tadd Dameron',bars:'Cmaj7 | Cmaj7 | Fm7 | Bb7 | Cmaj7 | Cmaj7 | Bbm7 | Eb7 | Abmaj7 | Abmaj7 | Am7 | D7 | Dm7 | G7 | Cmaj7 Eb7 | Abmaj7 Db7'},
+ {t:'Solar',d:3,key:'C minor',tempo:120,yt:'Solar Miles Davis',bars:'CmMaj7 | CmMaj7 | Gm7 | C7 | Fmaj7 | Fmaj7 | Fm7 | Bb7 | Ebmaj7 | Ebm7 Ab7 | Dbmaj7 | Dm7b5 G7'},
+ {t:'Black Orpheus',d:3,key:'A minor',tempo:116,yt:'Manha de Carnaval Luiz Bonfa',aka:'Manha de Carnaval, A Day in the Life of a Fool',bars:'Am7 | Bm7b5 E7 | Am7 | Bm7b5 E7 | Am7 | Dm7 G7 | Cmaj7 | C#dim7 | Dm7 | G7 | Cmaj7 | Fmaj7 | Bm7b5 | E7 | Am7 | Bm7b5 E7 | Am7 | Bm7b5 E7 | Am7 | Bm7b5 E7 | Em7b5 | A7 | Dm7 | Dm7 | Dm7 | Bm7b5 E7 | Am7 | Fmaj7 | Bm7b5 | E7 | Am7 | Bm7b5 E7'},
+ {t:'The Girl from Ipanema',d:3,key:'F',tempo:120,yt:'The Girl from Ipanema Stan Getz Joao Gilberto',bars:IP_A+' | '+IP_A+' | Gbmaj7 | Gbmaj7 | B7 | B7 | F#m7 | F#m7 | D7 | D7 | Gm7 | Gm7 | Eb7 | Eb7 | Am7 | D7b9 | Gm7 | C7b9 | '+IP_A},
+ {t:'Misty',d:3,key:'E♭',tempo:76,yt:'Misty Erroll Garner',bars:MI_A+'Gm7 C7 | Fm7 Bb7 | '+MI_A+'Eb6 | Eb6 | Bbm7 | Eb7b9 | Abmaj7 | Abmaj7 | Am7 | D7 F7 | Gm7b5 C7b9 | Fm7 Bb7 | '+MI_A+'Eb6 | Fm7 Bb7'},
+ {t:'Just Friends',d:3,key:'G',tempo:132,yt:'Just Friends Chet Baker',bars:JF_A+'A7 | A7 | Am7 | D7 | '+JF_A+'A7 | Am7 D7 | G6 | Dm7 G7'},
+ {t:'How High the Moon',d:3,key:'G',tempo:132,yt:'How High the Moon Ella Fitzgerald',aka:'Ornithology',bars:HM_A+'Gm7 | Am7b5 D7 | Gmaj7 | Am7 D7 | Bm7 Bb7 | Am7 D7 | '+HM_A+'Gmaj7 | Am7 D7 | Bm7 Bb7 | Am7 D7 | G6 | Am7 D7'},
+ {t:'There Will Never Be Another You',d:3,key:'E♭',tempo:132,yt:'There Will Never Be Another You Chet Baker',bars:TW_A+'Cm7 | F7 | F7 | Fm7 | Bb7 | '+TW_A+'Am7b5 D7 | Gm7 C7 | Fm7 Bb7 | Eb6 | Fm7 Bb7'},
+ {t:'I Got Rhythm (rhythm changes)',d:4,key:'B♭',tempo:132,yt:'Oleo Sonny Rollins',aka:'Oleo, Anthropology, Rhythm-a-Ning',bars:RC_A+'Dm7 G7 | Cm7 F7 | '+RC_A+'Cm7 F7 | Bb6 | D7 | D7 | G7 | G7 | C7 | C7 | F7 | F7 | '+RC_A+'Cm7 F7 | Bb6'},
+ {t:'All the Things You Are',d:4,key:'A♭',tempo:108,yt:'All the Things You Are Ella Fitzgerald',bars:'Fm7 | Bbm7 | Eb7 | Abmaj7 | Dbmaj7 | Dm7 G7 | Cmaj7 | Cmaj7 | Cm7 | Fm7 | Bb7 | Ebmaj7 | Abmaj7 | Am7 D7 | Gmaj7 | Gmaj7 | Am7 | D7 | Gmaj7 | Gmaj7 | F#m7 | B7 | Emaj7 | C7#5 | Fm7 | Bbm7 | Eb7 | Abmaj7 | Dbmaj7 | Dbm7 | Cm7 | Bdim7 | Bbm7 | Eb7 | Abmaj7 | Gm7b5 C7'},
+ {t:'Have You Met Miss Jones',d:4,key:'F',tempo:126,yt:'Have You Met Miss Jones Ella Fitzgerald',bars:MJ_A+'Gm7 | C7 | '+MJ_A+'Cm7 | F7 | Bbmaj7 | Abm7 Db7 | Gbmaj7 | Em7 A7 | Dmaj7 | Abm7 Db7 | Gbmaj7 | Gm7 C7 | Fmaj7 | F#dim7 | Gm7 | C7 | Am7 D7 | Gm7 C7 | F6 | Gm7 C7'},
+ {t:'A Night in Tunisia',d:4,key:'D minor',tempo:132,yt:'A Night in Tunisia Dizzy Gillespie',bars:NT_A+' | '+NT_A+' | Am7b5 | D7b9 | Gm6 | Gm6 | Gm7b5 | C7b9 | Fmaj7 | Em7b5 A7 | '+NT_A},
+ {t:'Stella by Starlight',d:4,key:'B♭',tempo:104,yt:'Stella by Starlight Miles Davis',bars:'Em7b5 | A7 | Cm7 | F7 | Fm7 | Bb7 | Ebmaj7 | Ab7 | Bbmaj7 | Em7b5 A7 | Dm7 | Bbm7 Eb7 | Fmaj7 | Em7b5 A7 | Am7b5 | D7 | G7#5 | G7#5 | Cm7 | Cm7 | Ab7 | Ab7 | Bbmaj7 | Bbmaj7 | Em7b5 | A7 | Dm7b5 | G7 | Cm7b5 | F7 | Bbmaj7 | Bbmaj7'},
+ {t:'Blues for Alice',d:4,key:'F',tempo:132,yt:'Blues for Alice Charlie Parker',bars:'Fmaj7 | Em7b5 A7 | Dm7 G7 | Cm7 F7 | Bb7 | Bbm7 Eb7 | Am7 D7 | Abm7 Db7 | Gm7 | C7 | Fmaj7 D7 | Gm7 C7'},
+ {t:'Confirmation',d:5,key:'F',tempo:140,yt:'Confirmation Charlie Parker',bars:CF_A+'G7 | Gm7 C7 | '+CF_A+'Gm7 C7 | Fmaj7 | Cm7 | F7 | Bbmaj7 | Bbmaj7 | Ebm7 | Ab7 | Dbmaj7 | Gm7 C7 | '+CF_A+'Gm7 C7 | Fmaj7'},
+ {t:'Cherokee',d:5,key:'B♭',tempo:160,yt:'Cherokee Clifford Brown',bars:CK_A+'Cm7 | G7 | Cm7 | F7 | '+CK_A+'Cm7 | F7 | Bb6 | Bb6 | C#m7 | F#7 | Bmaj7 | Bmaj7 | Bm7 | E7 | Amaj7 | Amaj7 | Am7 | D7 | Gmaj7 | Gmaj7 | Gm7 | C7 | Cm7 | F7 | '+CK_A+'Cm7 | F7 | Bb6 | Bb6'},
+ {t:'Giant Steps',d:5,key:'B',tempo:120,yt:'Giant Steps John Coltrane',bars:'Bmaj7 D7 | Gmaj7 Bb7 | Ebmaj7 | Am7 D7 | Gmaj7 Bb7 | Ebmaj7 F#7 | Bmaj7 | Fm7 Bb7 | Ebmaj7 | Am7 D7 | Gmaj7 | C#m7 F#7 | Bmaj7 | Fm7 Bb7 | Ebmaj7 | C#m7 F#7'}
+];
+function ytLink(q){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(q);}
 
 // ---------- voicings ----------
 const Gmaj7=sh('Gmaj7',6),G7=sh('G7',6),Gm7=sh('Gm7',6);
@@ -429,7 +610,7 @@ const LEVELS=[
  ]}
 ];
 LEVELS.forEach(l=>l.missions=l.missions.map((m,i)=>({id:'L'+l.n+'M'+(i+1),text:m[0]})));
-if(typeof module!=='undefined')module.exports={ALL,LEVELS,validate,lickTab,swingBeat,boardNotes,OPEN,FLAT,SHARP};
+if(typeof module!=='undefined')module.exports={DIFF,SONGS,parseBars,parseSymbol,shellPlan,shellOptions,chordAtBeat,ALL,LEVELS,validate,lickTab,swingBeat,boardNotes,OPEN,FLAT,SHARP};
 </script>
 
 <!-- APP: rendering, audio, state -->
@@ -442,17 +623,35 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 // ---------- audio ----------
-let ctx,master,cache={},noiseBuf;
-function audio(){
+let ctx,master,sampleBus,cache={},noiseBuf;
+// Real guitar and upright bass samples (sounds.js). Until they are decoded, the plucked-string synth below fills in.
+const dec={g:{},b:{}};let decoding=false;
+function loadSamples(){
+  if(decoding||!window.SAMPLES||!ctx)return;decoding=true;
+  for(const k of ['g','b'])for(const m in SAMPLES[k]){
+    try{
+      const bin=atob(SAMPLES[k][m]),u=new Uint8Array(bin.length);
+      for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+      ctx.decodeAudioData(u.buffer,buf=>{dec[k][m]=buf;},()=>{});
+    }catch(e){}
+  }
+}
+function initCtx(){
   if(!ctx){
     ctx=new (window.AudioContext||window.webkitAudioContext)();
     master=ctx.createGain();master.gain.value=.85;
     const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3000;lp.Q.value=.3;
     const comp=ctx.createDynamicsCompressor();
     master.connect(lp);lp.connect(comp);comp.connect(ctx.destination);
+    sampleBus=ctx.createGain();sampleBus.gain.value=5;sampleBus.connect(comp);
     noiseBuf=ctx.createBuffer(1,ctx.sampleRate*.06,ctx.sampleRate);
     const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
   }
+  loadSamples();
+  return ctx;
+}
+function audio(){
+  initCtx();
   if(ctx.state==='suspended')ctx.resume().catch(()=>{});
   return ctx;
 }
@@ -469,9 +668,10 @@ function pluck(midi){
 }
 function note(midi,when,gain,stopAt){
   const c=audio(),s=c.createBufferSource(),g=c.createGain();
-  s.buffer=pluck(midi);g.gain.value=gain==null?.5:gain;
+  const smp=midi<40?dec.b[midi]:dec.g[midi];
+  s.buffer=smp||pluck(midi);g.gain.value=gain==null?.5:gain;
   if(stopAt){g.gain.setValueAtTime(g.gain.value,stopAt);g.gain.linearRampToValueAtTime(0,stopAt+.05);}
-  s.connect(g);g.connect(master);s.start(when||c.currentTime);
+  s.connect(g);g.connect(smp?sampleBus:master);s.start(when||c.currentTime);
 }
 function strum(c,when,gain,short){
   const t=when||audio().currentTime;
@@ -547,17 +747,84 @@ function render(){
   const nx=nextMission();
   $('nextWhat').textContent=nx?`Level ${nx.l.n}: ${nx.m.text}`:'Everything is ticked. Go learn a tune.';
   $('nextGo').style.display=nx?'':'none';
-  $('rail').innerHTML='<span class="side">Track listing</span>'+LEVELS.map(l=>{
+  const inShell=state.view==='shell';
+  $('rail').innerHTML=`<span class="side">Start here</span><button type="button" data-view="shell" ${inShell?'aria-current="true"':''}><span class="n">00</span><span class="t">Shell voicings</span><span class="d">+ songs</span></button><span class="side">Track listing</span>`+LEVELS.map(l=>{
     const d=l.missions.filter(m=>state.done[m.id]).length;
-    return `<button type="button" data-level="${l.n}" ${l.n===state.level?'aria-current="true"':''} class="${d===l.missions.length?'full':''}"><span class="n">${String(l.n).padStart(2,'0')}</span><span class="t">${l.title}</span><span class="d">${d}/${l.missions.length}</span></button>`;
+    return `<button type="button" data-level="${l.n}" ${l.n===state.level&&!inShell?'aria-current="true"':''} class="${d===l.missions.length?'full':''}"><span class="n">${String(l.n).padStart(2,'0')}</span><span class="t">${l.title}</span><span class="d">${d}/${l.missions.length}</span></button>`;
   }).join('');
-  const l=LEVELS[state.level-1];
   BOARDS.length=0;LICKS.length=0;
+  if(inShell){renderShell();return;}
+  const l=LEVELS[state.level-1];
   $('main').innerHTML=`<div class="lvl-head"><span class="k">Level ${l.n} of ${LEVELS.length} · ${l.key}</span><h2>${l.title}</h2><p>${l.intro}</p></div>`+
     l.blocks.map(blockHTML).join('')+
     `<section class="missions" id="missions"><h3>Missions</h3><p class="hint">Five minutes each. One a day is plenty.</p>${l.missions.map(m=>`<div class="mis${state.done[m.id]?' done':''}"><input type="checkbox" id="${m.id}" ${state.done[m.id]?'checked':''} aria-label="Done"><label class="tx" for="${m.id}">${m.text}</label><button class="mini" type="button" data-timer="${m.id}">5 min</button></div>`).join('')}</section>`+
     `<div class="navrow">${l.n>1?`<button type="button" data-level="${l.n-1}">← Level ${l.n-1}</button>`:'<span></span>'}${l.n<LEVELS.length?`<button type="button" data-level="${l.n+1}">Level ${l.n+1} →</button>`:''}</div>`+
     `<p class="foot">Your ticks are saved in this browser only. No sound on an iPhone? Flip the silent switch off and turn the volume up.</p>`;
+}
+// ---------- shell voicings section ----------
+const STEPS=['Three notes','Low E shapes','A string shapes','Find any chord','Switch strings','Play a song'];
+const ROOTS=['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
+const QUALS=['maj7','7','m7','6','m6','m7b5','dim7'];
+const sv={e:'7',a:'7',root:'G',q:'7',song:null,query:''};
+const prettySym=x=>parseSymbol(x).show;
+function mk(sym,str){
+  const p=parseSymbol(sym),o=shellOptions(p);
+  return shellChord(p,o.find(x=>x.str===str)||o[0]);
+}
+function morphHTML(which){
+  const str=which==='e'?6:5,r=which==='e'?'G':'C',q=sv[which];
+  const tips={'7':'This is the home shape. Learn it first.','maj7':'From the home shape, the 7th moves up one fret. Nothing else changes.','m7':'From the home shape, the 3rd moves down one fret. Nothing else changes.'};
+  return `<div class="morph" id="morph-${which}"><div class="seg" role="group" aria-label="Chord type">${['7','maj7','m7'].map(x=>`<button type="button" class="${x===q?'on':''}" data-morph="${which}|${x}">${r}${x}</button>`).join('')}</div>${chordCard(mk(r+q,str))}<p class="tip">${tips[q]}</p></div>`;
+}
+function finderHTML(){
+  const p=parseSymbol(sv.root+sv.q),opts=shellOptions(p),figs=[];
+  for(const str of [6,5]){
+    const o=opts.find(x=>x.str===str);
+    if(o)figs.push(`<figure>${chordCard(shellChord(p,o))}<figcaption>Root on the ${str===6?'low E':'A'} string, fret ${o.f}</figcaption></figure>`);
+  }
+  return `<div id="finder" class="block"><div class="seg small" role="group" aria-label="Root note">${ROOTS.map(r=>`<button type="button" class="${r===sv.root?'on':''}" data-froot="${r}">${prettySym(r).replace(/6$/,'')}</button>`).join('')}</div><div class="seg small" role="group" aria-label="Chord type">${QUALS.map(q=>`<button type="button" class="${q===sv.q?'on':''}" data-fq="${q}">${q.replace('b','♭')}</button>`).join('')}</div><div class="pair">${figs.join('')}</div>${figs.length<2?'<p class="hint">Only one comfortable place for this one. The other would need open strings or sit above fret 11.</p>':''}</div>`;
+}
+function songListHTML(){
+  const q=sv.query.trim().toLowerCase();
+  const hits=SONGS.filter(s=>!q||(s.t+' '+s.key+' '+(s.aka||'')+' '+DIFF[s.d]).toLowerCase().includes(q));
+  if(!hits.length)return '<p class="hint">Not in the built-in list. Type the chords in the box underneath and you get the same shell chart.</p>';
+  return [1,2,3,4,5].map(d=>{
+    const g=hits.filter(s=>s.d===d);
+    return g.length?`<div class="grp"><span class="lv"><b>${d}</b>${DIFF[d]}</span><div class="chips">${g.map(s=>`<button type="button" class="${sv.song&&sv.song.t===s.t?'on':''}" data-song="${esc(s.t)}">${esc(s.t)}</button>`).join('')}</div></div>`:'';
+  }).join('');
+}
+function songHTML(title,key,tempo,text,song){
+  const bars=parseBars(text);
+  if(!bars.length)return '<p class="err">No chords found. Try something like: Dm7 | G7 | Cmaj7 | A7</p>';
+  const flat=[],bad=[];
+  bars.forEach(b=>b.forEach(sym=>{const p=parseSymbol(sym);if(p)flat.push(p);else bad.push(sym);}));
+  if(bad.length)return `<p class="err">I could not read: ${esc(bad.slice(0,6).join(', '))}. Write chords like Dm7, G7, Cmaj7, F#m7b5, Bbdim7, C6.</p>`;
+  const plan=shellPlan(flat);let i=0;
+  const pb=bars.map(b=>b.map(()=>plan[i++]));
+  const seen={},uniq=[];
+  plan.forEach(c=>{const k=c.id+'|'+c.show;if(!seen[k]){seen[k]=1;uniq.push(c);}});
+  const prog=blockHTML({type:'prog',id:'song',title:'Play along',tempo:tempo||100,pattern:'four',bars:pb,note:'Tap any chord in the chart to hear it. The current bar lights up while it plays.'});
+  return `<section class="block"><h3>${esc(title)}</h3><p class="hint">${key?esc(key)+' · ':''}${song?'Level '+song.d+' of 5, '+DIFF[song.d].toLowerCase()+' · ':''}${bars.length} bars · ${uniq.length} shapes. These are common jam session changes. Books and recordings differ in the details.</p>${song?`<div class="yt"><a href="${ytLink(song.yt)}" target="_blank" rel="noopener">Hear it on YouTube ↗</a><a href="${ytLink(song.t.replace(/ \(.*\)/,'').replace('♭','b')+' backing track '+song.key.replace('♭','b'))}" target="_blank" rel="noopener">Backing track on YouTube ↗</a></div><p class="hint">Both links open a YouTube search. Famous recordings are often in another key than this chart, so the backing track is the safer one to play along with.</p>`:''}<p>Every shape you need, in the order they first appear. The orange dot is the root.</p><div class="chords">${uniq.map(chordCard).join('')}</div></section>${prog}`;
+}
+function stepHTML(n){
+  if(n===0)return `<section class="block"><h3>Three notes are a whole chord</h3><p>A shell voicing is the root, the 3rd and the 7th. The root names the chord. The 3rd says major or minor. The 7th gives the jazz flavour. The 5th is left out because nobody misses it.</p><p>Play this G7 now. Three fingers, three strings. Let the finger on the root lean over and mute the A string, and do not strum the top two strings.</p><div class="chords">${chordCard(mk('G7',6))}</div><p class="hint">Tap each dot to hear what it does. Then tap the chord name to hear all three together.</p></section>`;
+  if(n===1)return `<section class="block"><h3>Root on the low E: one shape, three chords</h3><p>Keep your hand where it was. Switch between the three buttons and watch which dot moves. Only one finger ever moves, by one fret.</p>${morphHTML('e')}<p class="hint">Do it on the guitar ten times: 7, maj7, 7, m7. Say the name each time.</p></section>`;
+  if(n===2)return `<section class="block"><h3>Root on the A string: same rule</h3><p>Now the root sits on the A string, the 3rd is in the middle and the 7th is on top. The rule is the same as before: 7th up for maj7, 3rd down for m7.</p>${morphHTML('a')}<p class="hint">Mute the low E with the tip of the finger on the root.</p></section>`;
+  if(n===3)return `<section class="block"><h3>Any chord, anywhere</h3><p>The shapes never change. Slide one until the orange dot sits on the note you want. Pick a root and a type and you get both places to play it.</p>${finderHTML()}<p class="hint">6, m6, m7♭5 and dim7 are here for later. Tunes need them now and then, and they follow the same idea.</p></section>`;
+  if(n===4){
+    const cs=[mk('Dm7',5),mk('G7',6),mk('Cmaj7',5)];
+    return `<section class="block"><h3>Switch strings instead of jumping</h3><p>You now have two places for every chord. Always take the closer one. In jazz the next root is very often one string across at almost the same fret, so the hand hardly moves.</p><div class="chords">${cs.map(chordCard).join('')}</div><p>Dm7 on the A string, G7 on the E string, Cmaj7 back on the A string. Your hand stays between frets 2 and 5 the whole time.</p></section>${blockHTML({type:'prog',id:'shellii',title:'Try it: Dm7, G7, Cmaj7',tempo:84,pattern:'long',bars:[[cs[0]],[cs[1]],[cs[2]],[cs[2]]]})}`;
+  }
+  return `<section class="block"><h3>Play a song with shells</h3><p>Pick a tune. You get every shape it needs, chosen so your hand moves as little as possible, plus a chart you can play along with.</p><div class="field"><label for="songSearch">Search the tune list</label><input id="songSearch" type="search" autocomplete="off" placeholder="Autumn Leaves, blues, easy, Oleo" value="${esc(sv.query)}"></div><p class="hint">${SONGS.length} tunes, sorted from easiest to hardest. Start at the top.</p><div class="songs" id="songList">${songListHTML()}</div><details class="own"><summary>Not in the list? Type the chords</summary><div class="field"><label for="ownChords">Chords, with | between bars</label><textarea id="ownChords" rows="3" placeholder="Dm7 | G7 | Cmaj7 | A7"></textarea><button class="play" type="button" data-own="1">Show the shells</button></div><p class="hint">Copy the chords from any chart or songbook. Up to four chords per bar.</p></details></section><div id="songOut">${sv.song?songHTML(sv.song.t,sv.song.key,sv.song.tempo,sv.song.bars,sv.song):''}</div>`;
+}
+function renderShell(){
+  const n=Math.min(STEPS.length-1,Math.max(0,state.shellStep|0));
+  $('main').innerHTML=`<div class="lvl-head"><span class="k">Start here · Step ${n+1} of ${STEPS.length}</span><h2>Shell voicings</h2><p>The smallest chords in jazz and the only ones you need to play a whole tune. Six short steps, guitar in hand.</p></div><div class="steps" role="tablist">${STEPS.map((t,i)=>`<button type="button" data-step="${i}" ${i===n?'aria-current="true"':''}><b>${i+1}</b>${t}</button>`).join('')}</div>`+stepHTML(n)+`<div class="navrow">${n>0?`<button type="button" data-step="${n-1}">← ${STEPS[n-1]}</button>`:'<span></span>'}${n<STEPS.length-1?`<button type="button" data-step="${n+1}">Next: ${STEPS[n+1]} →</button>`:`<button type="button" data-level="1">On to level 1 →</button>`}</div>`;
+}
+function goShell(step){
+  state.view='shell';if(step!=null)state.shellStep=step;save();render();
+  try{history.replaceState(null,'','#shell-voicings');}catch(e){}
+  document.querySelector('.wrap').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function nextMission(){
   for(const l of LEVELS)for(const m of l.missions)if(!state.done[m.id])return {l,m};
@@ -565,7 +832,7 @@ function nextMission(){
 }
 function findMission(id){for(const l of LEVELS)for(const m of l.missions)if(m.id===id)return {l,m};}
 function go(n,scrollTo){
-  state.level=Math.min(LEVELS.length,Math.max(1,n));save();render();
+  state.view='level';state.level=Math.min(LEVELS.length,Math.max(1,n));save();render();
   try{history.replaceState(null,'','#level-'+state.level);}catch(e){}
   const el=scrollTo?$(scrollTo):document.querySelector('.wrap');
   if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
@@ -583,7 +850,7 @@ function stopProg(){
 function startProg(id){
   const was=player&&player.id;stopProg();if(was===id)return;
   const p=PROGS[id],c=audio(),beats=[];
-  p.bars.forEach((bar,bi)=>{for(let k=0;k<4;k++){const h=bar.length>1&&k>=2?1:0;beats.push({c:bar[h],bar:bi,half:h});}});
+  p.bars.forEach((bar,bi)=>{for(let k=0;k<4;k++){const h=chordAtBeat(bar.length,k);beats.push({c:bar[h],bar:bi,half:h});}});
   player={id,beats,beat:-4,next:c.currentTime+.12,outs:[]};
   const btn=document.querySelector(`[data-play="${id}"]`);btn.classList.add('on');btn.textContent='Stop';
   const tick=()=>{
@@ -649,7 +916,7 @@ function hitDot(g){
   const card=g.closest('.chord');if(card&&g.dataset.say)card.querySelector('.said').textContent=g.dataset.say;
 }
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-m],[data-strum],[data-arp],[data-play],[data-level],[data-run],[data-lick],[data-timer]');
+  const t=e.target.closest('[data-m],[data-strum],[data-arp],[data-play],[data-level],[data-run],[data-lick],[data-timer],[data-view],[data-step],[data-morph],[data-froot],[data-fq],[data-song],[data-own]');
   if(!t)return;
   const d=t.dataset;
   if(d.m)hitDot(t);
@@ -660,12 +927,36 @@ document.addEventListener('click',e=>{
   else if(d.run)runBoard(BOARDS[+d.run]);
   else if(d.lick)runLick(LICKS[+d.lick]);
   else if(d.timer)startTimer(d.timer);
+  else if(d.view)goShell();
+  else if(d.step)goShell(+d.step);
+  else if(d.morph){
+    const [w,q]=d.morph.split('|');sv[w]=q;
+    $('morph-'+w).outerHTML=morphHTML(w);
+    strum(mk((w==='e'?'G':'C')+q,w==='e'?6:5));
+  }
+  else if(d.froot||d.fq){
+    if(d.froot)sv.root=d.froot;else sv.q=d.fq;
+    $('finder').outerHTML=finderHTML();
+    const p=parseSymbol(sv.root+sv.q);strum(shellChord(p,shellOptions(p)[0]));
+  }
+  else if(d.song){
+    stopProg();sv.song=SONGS.find(s=>s.t===d.song);
+    $('songList').innerHTML=songListHTML();
+    $('songOut').innerHTML=songHTML(sv.song.t,sv.song.key,sv.song.tempo,sv.song.bars,sv.song);
+    $('songOut').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  else if(d.own){
+    stopProg();sv.song=null;$('songList').innerHTML=songListHTML();
+    $('songOut').innerHTML=songHTML('Your chords','',100,$('ownChords').value);
+    $('songOut').scrollIntoView({behavior:'smooth',block:'start'});
+  }
 });
 document.addEventListener('keydown',e=>{
   if((e.key==='Enter'||e.key===' ')&&e.target.matches('g.dot')){e.preventDefault();hitDot(e.target);}
 });
 document.addEventListener('input',e=>{
   const el=e.target;
+  if(el.id==='songSearch'){sv.query=el.value;$('songList').innerHTML=songListHTML();return;}
   if(el.id.startsWith('tempo-'))$('out-'+el.id.slice(6)).textContent=el.value+' bpm';
 });
 document.addEventListener('change',e=>{
@@ -685,13 +976,19 @@ $('timerDone').addEventListener('click',()=>{
   if(!tm)return;const f=findMission(tm.id);state.done[tm.id]=true;save();stopTimer();
   if(f.l.n===state.level){const y=window.scrollY;render();window.scrollTo(0,y);}else render();
 });
-addEventListener('hashchange',()=>{const m=/^#level-(\d)$/.exec(location.hash);if(m&&+m[1]!==state.level){state.level=+m[1];save();render();}});
+addEventListener('hashchange',()=>{if(location.hash==='#shell-voicings'&&state.view!=='shell'){state.view='shell';save();render();return;}const m=/^#level-(\d)$/.exec(location.hash);if(m&&+m[1]!==state.level){state.level=+m[1];save();render();}});
 
 function boot(d){
   if(d&&d.done)state=d;
-  const m=/^#level-(\d)$/.exec(location.hash);if(m)state.level=Math.min(LEVELS.length,Math.max(1,+m[1]));
+  const m=/^#level-(\d)$/.exec(location.hash);if(m){state.view='level';state.level=Math.min(LEVELS.length,Math.max(1,+m[1]));}
+  if(location.hash==='#shell-voicings')state.view='shell';
   render();
 }
+(function(){
+  const el=document.createElement('script');el.src='sounds.js';el.async=true;
+  el.onload=()=>{try{initCtx();}catch(e){}};
+  document.head.appendChild(el);
+})();
 window.claude?.hot?.snapshot?.(()=>state);
 window.claude?.hot?.ready?window.claude.hot.ready(d=>boot(d)):boot(window.claude?.hot?.data);
 </script>
