@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Jazz guitar from zero</title>
-<meta name="claude:search" content="An interactive jazz guitar practice course in eight levels, from first shell chords to advanced substitutions. It opens with a step by step shell voicings section and a tune finder that shows any song's chords as shell shapes. Tap chord diagrams to hear each note, play backing loops with bass and hi-hat, and tick off five-minute practice missions. Styled like a blue record sleeve with bold condensed type. Also a jazz chord trainer, ii V I practice tool, guitar lesson app.">
+<meta name="claude:search" content="An interactive guitar practice course that opens on a style chooser: jazz, fretboard knowledge, arpeggios, blues, country with chicken picking, and soloing tricks, eight levels each, plus CAGED and a speed trainer with an accelerating metronome, with note-finding quizzes, licks in tab and backing loops. It opens with a step by step shell voicings section and a tune finder that shows any song's chords as shell shapes. Tap chord diagrams to hear each note, play backing loops with bass and hi-hat, and tick off five-minute practice missions. Styled like a blue record sleeve with bold condensed type. Also a jazz chord trainer, ii V I practice tool, guitar lesson app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -126,6 +126,44 @@ svg .lab{fill:var(--soft);font:600 11px var(--body)}
 .navrow button:hover{background:var(--ink);color:var(--paper)}
 .foot{color:var(--soft);font-size:13px;margin-top:22px}
 
+.courses{max-width:1120px;margin:0 auto;padding:14px 20px 0;display:flex;gap:6px;overflow-x:auto}
+.courses button{flex:0 0 auto;background:none;border:0;border-bottom:4px solid transparent;padding:8px 10px 8px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.courses button .cn{font-family:var(--display);font-weight:900;font-size:26px;text-transform:uppercase;line-height:1;color:var(--soft)}
+.courses button .cd{font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+.courses button[aria-current="true"]{border-bottom-color:var(--hot)}
+.courses button[aria-current="true"] .cn{color:var(--ink)}
+.courses button:hover .cn{color:var(--blue)}
+.home-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gcard{display:flex;flex-direction:column;gap:10px;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--blue);border-radius:6px;padding:16px 16px 14px;min-height:210px}
+.gcard:hover{border-color:var(--hot);border-top-color:var(--hot)}
+.gcard .gn{font-family:var(--display);font-weight:900;font-size:40px;line-height:.95;text-transform:uppercase}
+.gcard .gb{font-size:14.5px;line-height:1.45;flex:1}
+.gcard .gm{font-size:12.5px;color:var(--soft);font-variant-numeric:tabular-nums;width:100%}
+.gcard .gbar{display:block;height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px}
+.gcard .gbar i{display:block;height:100%;background:var(--ok)}
+.gcard .gg{font-weight:700;color:var(--blue)}
+body.home .rail,body.home .courses{display:none}
+body.home .wrap{grid-template-columns:minmax(0,1fr)}
+.courses button.hm .cn{font-size:18px;padding-top:6px}
+@media (max-width:820px){.home-grid{grid-template-columns:minmax(0,1fr)}.gcard{min-height:0}.gcard .gn{font-size:34px}}
+@media (min-width:821px) and (max-width:1000px){.home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.metro .mrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:6px 0 10px}
+.metro .bpm{font-family:var(--display);font-weight:900;font-size:64px;line-height:.9;font-variant-numeric:tabular-nums;min-width:2.4ch;color:var(--blue)}
+.quiz .ask{font-size:19px;font-weight:600;margin:4px 0 8px}
+.quiz .ask b{color:var(--hot);font-family:var(--display);font-size:26px;font-weight:900}
+.quiz .fb{min-height:24px;font-weight:600;margin-top:6px}
+.quiz .fb.ok{color:var(--ok)}
+.quiz .fb.no{color:var(--hot)}
+.quiz .score{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+svg .tap{cursor:pointer}
+svg .tap rect{fill:transparent}
+svg .tap circle{fill:var(--line)}
+svg .tap:hover circle{fill:var(--blue)}
+svg .dim{opacity:.25}
+svg .mark circle{fill:var(--ok)}
+svg .mark.bad circle{fill:var(--soft)}
+svg .mark text{fill:var(--card);font:700 9.5px var(--body);text-anchor:middle}
+svg .lab.mk{fill:var(--ink);font-weight:700}
 .steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px}
 .steps button{flex:0 0 auto;display:flex;gap:8px;align-items:baseline;background:none;border:1px solid var(--line);border-radius:4px;padding:8px 12px;font-weight:600;font-size:14px;white-space:nowrap}
 .steps button b{font-family:var(--display);font-weight:900;font-size:18px;color:var(--soft)}
@@ -200,6 +238,8 @@ details.own .field{margin-top:8px}
   .pair .chord{width:100%}
   .morph .chord{width:min(100%,220px)}
   .steps button{min-height:42px}
+  .courses{padding:10px 16px 0}
+  .courses button .cn{font-size:22px}
   .seg button{min-height:44px}
   .chips button{min-height:40px}
   .timer button{min-height:42px}
@@ -213,9 +253,9 @@ svg .dot{-webkit-tap-highlight-color:transparent}
 <header class="sleeve">
   <div class="sleeve-in">
     <div>
-      <p class="eyebrow">Eight levels. Five minutes at a time.</p>
-      <h1>Jazz guitar <em>from zero</em></h1>
-      <p class="lede">You can already play. Jazz is the same fretboard with smaller chords, a swing feel and a few new habits. Tap any dot to hear it, press play, and play along with your guitar in your hands.</p>
+      <p class="eyebrow">Eight courses. Five minutes at a time.</p>
+      <h1>Guitar <em>from zero</em></h1>
+      <p class="lede">You can already play. Pick a style, tap any dot to hear it, press play, and play along with your guitar in your hands.</p>
     </div>
     <div class="next">
       <span class="lbl">Up next</span>
@@ -226,6 +266,8 @@ svg .dot{-webkit-tap-highlight-color:transparent}
     </div>
   </div>
 </header>
+
+<nav class="courses" id="courses" aria-label="Courses"></nav>
 
 <div class="wrap">
   <nav class="rail" id="rail" aria-label="Levels"></nav>
@@ -253,7 +295,7 @@ const FORMULA={
   'maj7':[0,4,7,11],'7':[0,4,7,10],'m7':[0,3,7,10],'m7b5':[0,3,6,10],'dim7':[0,3,6,9],
   '9':[0,4,7,10,2],'13':[0,4,7,10,2,9],'6/9':[0,4,7,9,2],'m9':[0,3,7,10,2],'maj9':[0,4,7,11,2],
   '7b9':[0,4,7,10,1],'7#9':[0,4,7,10,3],'7b13':[0,4,7,10,8],'7alt':[0,4,10,1,3,6,8],'m11':[0,3,7,10,2,5],
-  '6':[0,4,7,9],'m6':[0,3,7,9],'mMaj7':[0,3,7,11],'7sus':[0,5,7,10]
+  '':[0,4,7],'m':[0,3,7],'6':[0,4,7,9],'m6':[0,3,7,9],'mMaj7':[0,3,7,11],'7sus':[0,5,7,10]
 };
 const IVL=['R','♭9','9','♭3','3','11','♭5','5','♭13','13','♭7','7'];
 const IVL_WORD={'R':'the root','3':'the 3rd','♭3':'the minor 3rd','5':'the 5th','♭5':'the flat 5th','7':'the major 7th','♭7':'the flat 7th','𝄫7':'the diminished 7th','9':'the 9th','♭9':'the flat 9th','♯9':'the sharp 9th','11':'the 11th','13':'the 13th','♭13':'the flat 13th','6':'the 6th','4':'the 4th'};
@@ -310,20 +352,28 @@ function validate(c){
 function bassFifth(c){const f=FORMULA[c.q];return f.includes(7)?7:f.includes(6)?6:8;}
 // Swing time: eighth index -> beats. Off-beats land two thirds through the beat.
 function swingBeat(e){return Math.floor(e/2)+(e%2?2/3:0);}
-function boardNotes(pcs,lo,hi){
+function boardNotes(pcs,lo,hi,strings){
   const out=[];
-  for(let s=0;s<6;s++)for(let f=lo;f<=hi;f++){const m=OPEN[s]+f;if(pcs.includes(m%12))out.push({s,f,midi:m,pc:m%12});}
+  for(let s=0;s<6;s++)for(let f=lo;f<=hi;f++){if(strings&&!strings.includes(s))continue;const m=OPEN[s]+f;if(pcs.includes(m%12))out.push({s,f,midi:m,pc:m%12});}
   return out;
 }
 function lickTab(notes){
   let total=0;notes.forEach(n=>total+=n[2]);
-  const rows=['e','B','G','D','A','E'].map(n=>n+'|');
   let pos=0;const at={};notes.forEach(n=>{at[pos]=n;pos+=n[2];});
-  for(let e=0;e<total;e++){
-    if(e&&e%8===0)for(let r=0;r<6;r++)rows[r]+='|';
-    for(let r=0;r<6;r++){const n=at[e];const s=5-r;rows[r]+=(n&&n[0]===s)?String(n[1]).padEnd(3,'-'):'---';}
+  const names=['e','B','G','D','A','E'],systems=[];
+  // four bars per line so long solos stay readable on a phone
+  for(let start=0;start<total;start+=32){
+    const rows=names.map(n=>n+'|');
+    for(let e=start;e<Math.min(total,start+32);e++){
+      if(e>start&&e%8===0)for(let r=0;r<6;r++)rows[r]+='|';
+      for(let r=0;r<6;r++){
+        const n=at[e],s=5-r,o=n&&n[3]||{};
+        rows[r]+=(n&&n[0]===s)?(n[1]+(o.b?'b':o.x?'x':o.t?'t':'')).padEnd(3,'-'):(o.d&&o.d[0]===s)?String(o.d[1]).padEnd(3,'-'):'---';
+      }
+    }
+    systems.push(rows.map(r=>r+'|').join('\n'));
   }
-  return rows.map(r=>r+'|').join('\n');
+  return systems.join('\n\n');
 }
 
 // ---------- shells for any chord symbol ----------
@@ -609,8 +659,891 @@ const LEVELS=[
   ['Play the Coltrane changes loop at 88, three times through.']
  ]}
 ];
-LEVELS.forEach(l=>l.missions=l.missions.map((m,i)=>({id:'L'+l.n+'M'+(i+1),text:m[0]})));
-if(typeof module!=='undefined')module.exports={DIFF,SONGS,parseBars,parseSymbol,shellPlan,shellOptions,chordAtBeat,ALL,LEVELS,validate,lickTab,swingBeat,boardNotes,OPEN,FLAT,SHARP};
+// ---------- more courses: fretboard, arpeggios, blues, country, tricks and licks ----------
+const named=(c,show)=>Object.assign({},c,{show});
+const NAT=[0,2,4,5,7,9,11];
+const oG=ch('G',[3,2,0,0,0,3]),oC=ch('C',[-1,3,2,0,1,0]),oD=ch('D',[-1,-1,0,2,3,2]),oA=ch('A',[-1,0,2,2,2,0]),oE=ch('E',[0,2,2,1,0,0]);
+const oAm=ch('Am',[-1,0,2,2,1,0]),oF=ch('F',[1,3,3,2,1,1]);
+const oD7=ch('D7',[-1,-1,0,2,1,2]),oA7=ch('A7',[-1,0,2,0,2,0]),oE7=ch('E7',[0,2,0,1,0,0]),oG7=ch('G7',[3,2,0,0,0,1]),oB7=ch('B7',[-1,2,1,2,0,2]),oC7=ch('C7',[-1,3,2,3,1,0]);
+const tC1=ch('C',[-1,-1,-1,5,5,3]),tC2=ch('C',[-1,-1,-1,9,8,8]),tC3=ch('C',[-1,-1,-1,12,13,12]);
+const tDm1=ch('Dm',[-1,-1,-1,2,3,1]),tDm2=ch('Dm',[-1,-1,-1,7,6,5]),tDm3=ch('Dm',[-1,-1,-1,10,10,10]);
+const tF=ch('F',[-1,-1,-1,5,6,5]),tG=ch('G',[-1,-1,-1,4,3,3]);
+const cgA=ch('C',[-1,3,5,5,5,3]),cgG=ch('C',[8,7,5,5,5,8]),cgE=ch('C',[8,10,10,9,8,8]),cgD=ch('C',[-1,-1,10,12,13,12]);
+const bA7=ch('A7',[5,7,5,6,5,5]),bD9=ch('D9',[-1,5,4,5,5,-1]),bE9=ch('E9',[-1,7,6,7,7,-1]);
+const bAm7=ch('Am7',[5,7,5,5,5,5]),bDm7=ch('Dm7',[-1,5,7,5,6,5]),bF7=ch('F7',[1,3,1,2,1,1]),bE7s9=ch('E7#9',[-1,7,6,7,8,-1]);
+const BLUES_A=[[bA7],[bD9],[bA7],[bA7],[bD9],[bD9],[bA7],[bA7],[bE9],[bD9],[bA7],[bE9]];
+
+const FRET=[
+{n:1,title:'Two strings first',key:'Natural notes on E and A',
+ intro:'You do not need the whole neck at once. The low E and A strings carry the root of every barre chord, power chord and shell you play, so they come first.',
+ blocks:[
+  {type:'text',h:'The only rule',html:'<p>The notes run A B C D E F G and start over. There are two frets between each pair, except B to C and E to F, which are neighbours. Fret 12 is the open string again, one octave up.</p>'},
+  {type:'board',title:'Low E string',pcs:NAT,strings:[0],root:4,lo:0,hi:12,flat:true,hint:'Tap a note to hear it. Fret numbers run along the bottom.'},
+  {type:'board',title:'A string',pcs:NAT,strings:[1],root:9,lo:0,hi:12,flat:true,hint:'Same spacing, starting from A.'},
+  {type:'text',h:'Landmarks',html:'<p>Do not count from the nut every time. Memorise frets 3, 5 and 7. On the E string they are G, A, B. On the A string they are C, D, E. Find any other note by stepping one or two frets from the nearest landmark.</p>'},
+  {type:'quiz',id:'qf1a',mode:'find',title:'Find the note',strings:[0,1],lo:0,hi:12,naturals:true},
+  {type:'quiz',id:'qf1b',mode:'name',title:'Name the note',strings:[0,1],lo:0,hi:12,naturals:true}
+ ],
+ missions:[
+  ['Play up the low E string from open to fret 12, natural notes only, and say each name out loud. Then come back down.'],
+  ['Same on the A string.'],
+  ['Get 20 right in Find the note without looking at the two boards above it.'],
+  ['Get a streak of 10 in Name the note.']
+ ]},
+{n:2,title:'Octaves unlock the middle',key:'D and G strings',
+ intro:'Every note on the E and A strings has a twin two strings higher and two frets up. That one shape gives you the D and G strings without learning anything new.',
+ blocks:[
+  {type:'board',title:'From the E string: two strings up, two frets up',dots:[[0,3,'G'],[2,5,'G']],lo:2,hi:6,hint:'Same note, one octave higher.'},
+  {type:'board',title:'From the A string: the same shape',dots:[[1,3,'C'],[3,5,'C']],lo:2,hi:6,hint:'Same note, one octave higher.'},
+  {type:'text',h:'Read it backwards',html:'<p>To name a note on the D string, drop two frets and two strings to the low E string. To name one on the G string, drop two frets and two strings to the A string. After a week you stop doing the sum and just know them.</p>'},
+  {type:'board',title:'Every C up to fret 12',pcs:[0],root:0,lo:0,hi:12,flat:true,hint:'Look for the octave shape between pairs of dots.'},
+  {type:'quiz',id:'qf2a',mode:'find',title:'Find the note on the D and G strings',strings:[2,3],lo:0,hi:12,naturals:true},
+  {type:'quiz',id:'qf2b',mode:'name',title:'Name the note on the bottom four strings',strings:[0,1,2,3],lo:0,hi:12,naturals:true}
+ ],
+ missions:[
+  ['Pick a note on the low E string and play its octave on the D string. Do it for G, A, B, C and D.'],
+  ['Same from the A string to the G string.'],
+  ['Get 20 right in Find the note on the D and G strings.'],
+  ['Play every C you can find on the bottom four strings, then every G, then every D.']
+ ]},
+{n:3,title:'The top two strings',key:'B string, high E, sharps and flats',
+ intro:'The high E string is the low E string two octaves up, so you already know it. Only the B string is new, and it sits one fret off from the pattern you expect.',
+ blocks:[
+  {type:'board',title:'From the D string: two strings up, three frets up',dots:[[2,5,'G'],[4,8,'G']],lo:4,hi:9,hint:'The octave shape stretches by one fret when it lands on the B string.'},
+  {type:'board',title:'From the G string to the high E: also three frets',dots:[[3,5,'C'],[5,8,'C']],lo:4,hi:9,hint:'Same stretched shape.'},
+  {type:'text',h:'Why the B string is odd',html:'<p>Every pair of strings is tuned five frets apart, except G to B, which is four. So any shape that crosses from the G string to the B string has to move one fret higher. That single fact explains every strange-looking chord and scale shape you know.</p>'},
+  {type:'text',h:'Sharps and flats',html:'<p>The frets between the natural notes have two names. One fret above F is F♯, and the same fret is one below G, so it is also G♭. There is nothing between B and C or between E and F.</p>'},
+  {type:'quiz',id:'qf3a',mode:'find',title:'Find the note on the B and high E strings',strings:[4,5],lo:0,hi:12,naturals:true},
+  {type:'quiz',id:'qf3b',mode:'name',title:'Name any note, anywhere',strings:[0,1,2,3,4,5],lo:0,hi:12,naturals:false}
+ ],
+ missions:[
+  ['Play the natural notes up the B string to fret 12 and say them out loud.'],
+  ['Get 20 right in Find the note on the B and high E strings.'],
+  ['Play one note on all six strings: every E, then every A, then every F.'],
+  ['Get a streak of 15 in Name any note, anywhere.']
+ ]},
+{n:4,title:'Intervals',key:'Distances you can see',
+ intro:'Chords, scales and licks are all built from a handful of distances between two notes. Learn what each one looks like from a root and you can build anything, anywhere.',
+ blocks:[
+  {type:'board',title:'Perfect 4th: next string, same fret',dots:[[1,3,'R'],[2,3,'4']],lo:1,hi:6,hint:'Orange is the root.'},
+  {type:'board',title:'Perfect 5th: next string, two frets up',dots:[[1,3,'R'],[2,5,'5']],lo:1,hi:6,hint:'Your power chord.'},
+  {type:'board',title:'Major 3rd: next string, one fret back',dots:[[1,3,'R'],[2,2,'3']],lo:1,hi:6,hint:'The note that makes a chord major.'},
+  {type:'board',title:'Minor 3rd: next string, two frets back',dots:[[1,3,'R'],[2,1,'♭3']],lo:1,hi:6,hint:'The note that makes a chord minor.'},
+  {type:'board',title:'Flat 7th: two strings up, same fret',dots:[[1,3,'R'],[3,3,'♭7']],lo:1,hi:6,hint:'Add it to a major triad and you get a dominant 7th chord.'},
+  {type:'board',title:'Octave: two strings up, two frets up',dots:[[1,3,'R'],[3,5,'8']],lo:1,hi:6,hint:'The shape from level 2.'},
+  {type:'text',h:'Crossing to the B string',html:'<p>All of these shapes are true from the E, A and D strings. When the higher note lands on the B string, move it one fret up. A 4th from the G string is one fret higher on the B string, not the same fret.</p>'},
+  {type:'board',title:'Perfect 4th across G and B: one fret higher',dots:[[3,5,'R'],[4,6,'4']],lo:3,hi:8,hint:'The B string shift in action.'}
+ ],
+ missions:[
+  ['From C on the A string, play each interval above and say its name. Then do the same from G on the low E string.'],
+  ['Play root, 3rd and 5th from five different roots on the A string. You have just built five major triads.'],
+  ['Lower each 3rd by one fret to make the same five triads minor.'],
+  ['Play a 4th and a 5th starting on the G string, with the B string shift, from three different roots.']
+ ]},
+{n:5,title:'CAGED',key:'One chord, five places',
+ intro:'The five open chord shapes you already know, C, A, G, E and D, link together up the neck. The same C chord can be played with each of them, and together they cover every fret.',
+ blocks:[
+  {type:'chords',h:'C major, five times',note:'Left to right these climb the neck. Each shape starts where the last one ended. The orange dots are all the note C.',chords:[named(oC,'C shape'),named(cgA,'A shape'),named(cgG,'G shape'),named(cgE,'E shape'),named(cgD,'D shape')]},
+  {type:'text',h:'How to use it',html:'<p>The order is always C, A, G, E, D and round again. For a G chord, start on the open G shape and continue E, D, C, A up the neck. You do not need to play the full shapes. The point is to see where the root, 3rd and 5th sit in every part of the neck, so a lick or an arpeggio is always under your hand.</p>'},
+  {type:'board',title:'Every C, E and G up to fret 12',pcs:[0,4,7],root:0,lo:0,hi:12,flat:true,hint:'The five shapes are hiding in this map.'}
+ ],
+ missions:[
+  ['Play C major in all five shapes, up the neck and back. Partial shapes are fine.'],
+  ['Do the same for G major, starting from the open G chord.'],
+  ['In each C shape, find and play only the roots, then only the 3rds.'],
+  ['Pick a song you know with three chords and play it once without leaving frets 5 to 8.']
+ ]}
+];
+
+const ARP=[
+{n:1,title:'Chords, one note at a time',key:'Major and minor triads',
+ intro:'An arpeggio is a chord played note by note. Where a scale gives you seven notes that might fit, an arpeggio gives you the three or four that always do.',
+ blocks:[
+  {type:'text',h:'Root, 3rd, 5th',html:'<p>A triad has three notes. Play them in order, keep going into the next octave, and you have an arpeggio. Tap the boards to hear each one, then play it on the guitar with strict alternate picking.</p>'},
+  {type:'board',title:'C major: C E G',pcs:[0,4,7],root:0,lo:2,hi:5,flat:true},
+  {type:'board',title:'A minor: A C E',pcs:[9,0,4],root:9,lo:2,hi:5,flat:true},
+  {type:'board',title:'F major: F A C',pcs:[5,9,0],root:5,lo:1,hi:5,flat:true},
+  {type:'board',title:'G major: G B D',pcs:[7,11,2],root:7,lo:2,hi:5,flat:true},
+  {type:'lick',title:'Pattern 1: C major up and back',over:'C',straight:true,tempo:90,notes:[[1,3,1],[2,2,1],[2,5,1],[3,5,1],[4,5,1],[5,3,1],[4,5,1],[3,5,1],[1,3,4]]},
+  {type:'prog',id:'pa1',title:'Backing: C, Am, F, G',tempo:76,pattern:'long',bars:[[oC],[oAm],[oF],[oG]],note:'Play the arpeggio of each chord while its bar is lit. All four fit between frets 1 and 5.'}
+ ],
+ missions:[
+  ['Play the C major arpeggio up and down eight times without a mistake. Slow is fine.'],
+  ['Same for A minor, F and G.'],
+  ['Play pattern 1 from the tab along with the Play it button.'],
+  ['Start the backing loop and play the right arpeggio in every bar, four notes per bar.']
+ ]},
+{n:2,title:'Small shapes, whole neck',key:'Triads on the top three strings',
+ intro:'Three strings, three notes, three shapes per chord. These small triads are the fastest way to play arpeggios and chords high up the neck, and half of all rhythm guitar parts are made of them.',
+ blocks:[
+  {type:'chords',h:'C major, three inversions',note:'Same three notes each time, with a different one on top. Pick them one string at a time for the arpeggio, or strum them as a chord.',chords:[named(tC1,'C low'),named(tC2,'C middle'),named(tC3,'C high')]},
+  {type:'chords',h:'D minor, three inversions',note:'Compare each with the major shape next to it. One note is one fret lower.',chords:[named(tDm1,'Dm low'),named(tDm2,'Dm middle'),named(tDm3,'Dm high')]},
+  {type:'chords',h:'Three chords without moving',note:'C, F and G all sit within frets 3 to 6. Change chord by moving a finger or two.',chords:[tC1,tF,tG]},
+  {type:'prog',id:'pa2',title:'C, F, G, C with small triads',tempo:84,pattern:'long',bars:[[tC1],[tF],[tG],[tC1]]}
+ ],
+ missions:[
+  ['Play the three C major shapes up and down the neck, picking each string separately.'],
+  ['Same for D minor.'],
+  ['Play C, F, G, C with the loop, using only the shapes between frets 3 and 6.'],
+  ['Find the three shapes for G major on your own, starting from the one shown.']
+ ]},
+{n:3,title:'Four-note arpeggios',key:'Major 7, dominant 7, minor 7, half diminished',
+ intro:'Add a 7th to a triad and the arpeggio starts to describe real harmony. Four types cover almost everything, and each differs from the next by a single note.',
+ blocks:[
+  {type:'board',title:'Cmaj7: C E G B',pcs:[0,4,7,11],root:0,lo:2,hi:5,flat:true},
+  {type:'board',title:'C7: lower the 7th',pcs:[0,4,7,10],root:0,lo:2,hi:5,flat:true},
+  {type:'board',title:'Cm7: lower the 3rd as well',pcs:[0,3,7,10],root:0,lo:3,hi:6,flat:true},
+  {type:'board',title:'Cm7♭5: lower the 5th as well',pcs:[0,3,6,10],root:0,lo:3,hi:6,flat:true},
+  {type:'lick',title:'Pattern 2: Cmaj7 up and back',over:'Cmaj7',straight:true,tempo:90,notes:[[1,3,1],[2,2,1],[2,5,1],[3,4,1],[3,5,1],[3,4,1],[2,5,1],[2,2,1],[1,3,4]]},
+  {type:'text',h:'Where each one lives',html:'<p>In a major key, chords I and IV are maj7, chord V is a dominant 7, chords ii, iii and vi are m7 and chord vii is m7♭5. In C that is Cmaj7, Dm7, Em7, Fmaj7, G7, Am7, Bm7♭5.</p>'}
+ ],
+ missions:[
+  ['Play Cmaj7, C7, Cm7 and Cm7♭5 one after the other. Say which note changed each time.'],
+  ['Play pattern 2 from the tab until it is smooth.'],
+  ['Move the Cmaj7 shape up two frets and play Dmaj7. Then find Dm7 and D7.'],
+  ['Play the seven arpeggios of C major in order: Cmaj7, Dm7, Em7, Fmaj7, G7, Am7, Bm7♭5.']
+ ]},
+{n:4,title:'Over the changes',key:'Connecting arpeggios',
+ intro:'Playing each arpeggio from its root sounds like an exercise. Music happens when you step from one chord into the nearest note of the next.',
+ blocks:[
+  {type:'text',h:'The nearest note rule',html:'<p>When the chord changes, do not jump back to the new root. Move to whichever note of the new chord is closest to where you are, one fret or one string away. The line stays smooth and still spells out every chord.</p>'},
+  {type:'lick',title:'Pattern 3: four chords, one line',over:'C  Am | F  G | C',straight:true,tempo:84,notes:[[1,3,1],[2,2,1],[2,5,1],[2,2,1],[3,2,1],[3,5,1],[4,5,1],[3,5,1],[2,3,1],[3,2,1],[3,5,1],[3,2,1],[2,5,1],[3,4,1],[4,3,1],[3,4,1],[3,5,4]],note:'Four notes per chord. Notice how often the last note of one chord is next to the first note of the following one.'},
+  {type:'prog',id:'pa4',title:'Backing: C Am, F G',tempo:72,pattern:'long',bars:[[oC,oAm],[oF,oG]],note:'Two chords per bar. Play pattern 3 over it, then make up your own line with the same rule.'}
+ ],
+ missions:[
+  ['Learn pattern 3 from the tab, two beats at a time.'],
+  ['Play pattern 3 with the backing loop at 72.'],
+  ['Improvise over the loop using only arpeggio notes and the nearest note rule.'],
+  ['Raise the loop to 90 and do it again.']
+ ]},
+{n:5,title:'Speed',key:'Sweeps and sequences',
+ intro:'Arpeggios are where fast playing comes from. Small three-string shapes, one pick stroke per string, and a lot of slow repetitions.',
+ blocks:[
+  {type:'text',h:'How to sweep',html:'<p>Push the pick through the strings in one continuous motion, like a slow strum, instead of making a separate stroke per note. Lift each fretting finger slightly as you leave its string so the notes do not ring together. If it sounds like a chord, it is too sloppy. If it sounds like separate notes, it is right.</p>'},
+  {type:'lick',title:'Sweep 1: A minor, three strings',over:'Am',straight:true,tempo:80,notes:[[3,14,1],[4,13,1],[5,12,1],[5,17,1],[5,12,1],[4,13,1],[3,14,2]],note:'Down, down, down, hammer on to fret 17, pull off, then up, up.'},
+  {type:'lick',title:'Sweep 2: C major, three strings',over:'C',straight:true,tempo:80,notes:[[3,12,1],[4,13,1],[5,12,1],[5,15,1],[5,12,1],[4,13,1],[3,12,2]],note:'Same picking motion. Only the G string note changes from the A minor shape.'},
+  {type:'text',h:'Sequences',html:'<p>For speed without sweeping, play an arpeggio in overlapping groups: notes 1 2 3, then 2 3 4, then 3 4 5. Use strict alternate picking, start at a tempo where it is clean, and raise the metronome by 4 beats only after three clean runs in a row.</p>'}
+ ],
+ missions:[
+  ['Play sweep 1 very slowly, twenty times, listening for notes that ring into each other.'],
+  ['Same for sweep 2.'],
+  ['Alternate sweep 1 and sweep 2, two of each, without stopping.'],
+  ['Play the C major arpeggio from level 1 in groups of three, up and down.']
+ ]}
+];
+
+const BLUES=[
+{n:1,title:'Twelve bars and a shuffle',key:'The form and the riff',
+ intro:'You know the 12-bar blues from rock. Real blues is the same form played with a lazy swing, dominant 7th chords and a lot more space.',
+ blocks:[
+  {type:'chords',h:'Three chords',note:'All three are dominant 7ths. That slightly sour 7th on every chord is the sound of the blues.',chords:[oA7,oD7,oE7]},
+  {type:'prog',id:'pb1',title:'12-bar blues in A',tempo:92,pattern:'four',bars:[[oA7],[oA7],[oA7],[oA7],[oD7],[oD7],[oA7],[oA7],[oE7],[oD7],[oA7],[oE7]],note:'Four bars of A7, two of D7, two of A7, then E7, D7, A7 and E7 to send you round again.'},
+  {type:'lick',title:'The shuffle riff on A',over:'A7',tempo:92,notes:[[1,0,1,{d:[2,2]}],[1,0,1,{d:[2,2]}],[1,0,1,{d:[2,4]}],[1,0,1,{d:[2,4]}],[1,0,1,{d:[2,2]}],[1,0,1,{d:[2,2]}],[1,0,1,{d:[2,4]}],[1,0,1,{d:[2,2]}]],note:'Two strings at a time, long-short, long-short. Rest the side of your picking hand on the strings for a tight, muted sound. Move the same riff to the D and low E strings for D7 and E7.'}
+ ],
+ missions:[
+  ['Play the 12 bars with the loop, one strum per beat, and count the bars out loud.'],
+  ['Learn the shuffle riff on A, palm muted.'],
+  ['Play the riff on the D string pair for D7 and the E string pair for E7.'],
+  ['Mute the chords in the loop and play the shuffle riff through all 12 bars.']
+ ]},
+{n:2,title:'The blues scale',key:'Box 1 and the blue note',
+ intro:'Your minor pentatonic box with one extra note. The skill is not the scale, it is saying something with four or five notes of it.',
+ blocks:[
+  {type:'board',title:'A blues scale, 5th position',pcs:[9,0,2,3,4,7],root:9,lo:5,hi:8,flat:true,hint:'Orange is A. E♭ is the blue note: pass through it, never stop on it.'},
+  {type:'lick',title:'Blues lick 1',over:'A7',tempo:92,notes:[[3,7,1,{b:2}],[4,5,1],[5,5,1],[4,8,1],[4,5,1],[3,7,1],[3,5,1],[2,7,1],[2,7,4]],note:'7b means bend that note up a whole step. The bent D should reach the same pitch as the E you play next.'},
+  {type:'text',h:'Phrasing',html:'<p>Play a short idea, then stop for as long as the idea lasted. Blues is a conversation: call, then answer. If you cannot sing what you just played, it was too many notes.</p>'},
+  {type:'prog',id:'pb2',title:'Backing: 12-bar blues in A',tempo:88,pattern:'four',bars:BLUES_A}
+ ],
+ missions:[
+  ['Play the blues scale up and down, then play only three notes of it for a whole minute.'],
+  ['Learn blues lick 1 and check the bend against the Play it button.'],
+  ['Play lick 1 at the start of every four bars of the backing loop, and rest in between.'],
+  ['Improvise over the loop with one rule: every phrase is followed by an equal silence.']
+ ]},
+{n:3,title:'Sweet and sour',key:'Mixing major and minor',
+ intro:'The difference between a rock solo and a blues solo is mostly this: blues players slide between the minor 3rd and the major 3rd, and add the 6th.',
+ blocks:[
+  {type:'board',title:'A major pentatonic around the 5th fret',pcs:[9,11,1,4,6],root:9,lo:4,hi:7,flat:false,hint:'Sweeter than the minor box. Best over the A7 chord.'},
+  {type:'text',h:'The move',html:'<p>Over A7, hammer from C to C♯ on the G string, fret 5 to 6. That half step is the most used sound in blues. Over D7, go back to the plain minor pentatonic, because the C natural is now the 7th of the chord and fits perfectly.</p>'},
+  {type:'lick',title:'Blues lick 2: minor to major',over:'A7',tempo:92,notes:[[3,5,1],[3,6,1],[4,5,1],[5,5,1],[4,7,1],[4,5,1],[3,6,1],[2,7,1],[2,7,4]],note:'C hammers to C♯, and the F♯ on the B string is the 6th.'},
+  {type:'prog',id:'pb3',title:'Backing: 12-bar blues in A',tempo:88,pattern:'four',bars:BLUES_A}
+ ],
+ missions:[
+  ['Play the major pentatonic shape and compare it with the minor box in the same position.'],
+  ['Learn blues lick 2.'],
+  ['Over the loop, use the major sound on A7 and the minor box on D7.'],
+  ['Play lick 1 and lick 2 back to back as a call and an answer.']
+ ]},
+{n:4,title:'Follow the chords',key:'Chord tones, ninths and the turnaround',
+ intro:'Staying in one box works. Landing on the 3rd of each chord as it arrives is what makes people look up.',
+ blocks:[
+  {type:'chords',h:'Fuller blues chords',note:'A barre A7 and two ninth chords. The D9 and E9 are the same shape two frets apart.',chords:[bA7,bD9,bE9]},
+  {type:'text',h:'Three target notes',html:'<p>The 3rd of A7 is C♯. The 3rd of D7 is F♯. The 3rd of E7 is G♯. Find each one inside or next to your box and aim to land on it on beat 1 of the chord change.</p>'},
+  {type:'lick',title:'Turnaround in A',over:'A7 | E7',tempo:84,notes:[[2,7,1],[5,5,1],[2,5,1],[5,5,1],[2,4,1],[5,5,1],[2,3,1],[5,5,1],[2,2,4]],note:'A bass line walking down under a repeated high A. Use it in the last two bars of the form.'},
+  {type:'prog',id:'pb4',title:'12-bar blues in A with ninths',tempo:88,pattern:'charleston',bars:BLUES_A}
+ ],
+ missions:[
+  ['Play the 12 bars with A7, D9 and E9.'],
+  ['Find C♯, F♯ and G♯ near the 5th fret and play each as its chord arrives in the loop.'],
+  ['Learn the turnaround and play it in bars 11 and 12.'],
+  ['Solo one full chorus that lands on the 3rd at every chord change.']
+ ]},
+{n:5,title:'Minor blues and slow blues',key:'Feel',
+ intro:'Slow the tempo down and every note is exposed. This is where tone, vibrato and patience matter more than anything you know.',
+ blocks:[
+  {type:'chords',h:'Minor blues chords',note:'The last one is the sharp nine chord, the sound of a certain kind of 1960s rock.',chords:[bAm7,bDm7,bF7,bE7s9]},
+  {type:'prog',id:'pb5',title:'Minor blues in A',tempo:72,pattern:'long',bars:[[bAm7],[bDm7],[bAm7],[bAm7],[bDm7],[bDm7],[bAm7],[bAm7],[bF7],[bE7s9],[bAm7],[bE7s9]]},
+  {type:'text',h:'Three habits of good slow blues',html:'<ul><li>Start phrases late. Let the bar begin without you.</li><li>Hold one bent note with vibrato for a whole bar at least once per chorus.</li><li>Play quieter than you think you should, then get loud once.</li></ul>'}
+ ],
+ missions:[
+  ['Play the minor blues chords with the loop.'],
+  ['Solo with the A minor pentatonic at 72, never more than five notes per phrase.'],
+  ['Play one chorus where every phrase starts after beat 1.'],
+  ['Play one chorus with a single long bent note in every four bars.']
+ ]}
+];
+
+const COUNTRY=[
+{n:1,title:'Boom-chick',key:'Alternating bass strumming',
+ intro:'Country rhythm guitar is a bass player and a snare drum in one right hand. Bass note, strum, other bass note, strum.',
+ blocks:[
+  {type:'chords',h:'Three open chords',note:'Tap the lowest dots. On G the bass notes are the low E and D strings, on C the A and low E strings (move your third finger across), on D the D and A strings.',chords:[oG,oC,oD]},
+  {type:'text',h:'The pattern',html:'<p>Beat 1: pick the root alone. Beat 2: strum the top strings, short. Beat 3: pick the 5th of the chord. Beat 4: strum again. The loop plays exactly that, so listen once before you join in.</p>'},
+  {type:'prog',id:'pc1',title:'Boom-chick in G',tempo:96,pattern:'boomchick',bars:[[oG],[oG],[oC],[oG],[oD],[oD],[oG],[oG]]}
+ ],
+ missions:[
+  ['On a G chord, play bass, strum, bass, strum for two minutes without stopping.'],
+  ['Same on C and on D, with the right bass strings.'],
+  ['Play the loop with it at 96.'],
+  ['Raise the loop to 120 and keep the strums short and light.']
+ ]},
+{n:2,title:'Bass runs',key:'Walking between chords',
+ intro:'Three bass notes that lead into the next chord. They are the glue of country rhythm playing, and they make simple chords sound like an arrangement.',
+ blocks:[
+  {type:'lick',title:'G up to C',over:'G | C',straight:true,tempo:96,notes:[[0,3,2],[1,0,2],[1,2,2],[1,3,4]],note:'One note per beat: G, A, B, then land on C as the chord changes.'},
+  {type:'lick',title:'C down to G',over:'C | G',straight:true,tempo:96,notes:[[1,3,2],[1,2,2],[1,0,2],[0,3,4]]},
+  {type:'lick',title:'G up to D',over:'G | D',straight:true,tempo:96,notes:[[0,3,2],[1,0,2],[1,2,2],[1,4,2],[2,0,4]],note:'Starts a beat earlier because it has further to go.'},
+  {type:'chords',h:'Sevenths for the V chord',note:'Country likes a dominant 7th just before going home.',chords:[oD7,oA7,oE7,oB7]},
+  {type:'prog',id:'pc2',title:'In A: A, D, E7',tempo:100,pattern:'boomchick',bars:[[oA],[oA],[oD],[oD],[oE7],[oE7],[oA],[oA]]}
+ ],
+ missions:[
+  ['Learn the three runs on their own.'],
+  ['Play boom-chick on G, and replace the last three beats before each chord change with a run.'],
+  ['Play the loop in A and work out a run from A up to D by ear.'],
+  ['Play any three-chord song you know with boom-chick and at least two runs.']
+ ]},
+{n:3,title:'Major pentatonic',key:'The country lead sound',
+ intro:'Good news: it is the box you already know. Take your minor pentatonic shape and play it three frets lower than the chord. E minor shape, G major sound.',
+ blocks:[
+  {type:'board',title:'G major pentatonic',pcs:[7,9,11,2,4],root:7,lo:2,hi:5,flat:false,hint:'Orange is G. Same shape as the minor box, different home note.'},
+  {type:'text',h:'The slide into the 3rd',html:'<p>The signature move is approaching the major 3rd from one fret below. In G that is B♭ to B, G string fret 3 to 4. Hammer it or slide it, every time you pass.</p>'},
+  {type:'lick',title:'Country lick 1 on G',over:'G',straight:true,tempo:100,notes:[[2,5,1],[3,2,1],[3,3,1],[3,4,1],[4,3,1],[4,5,1],[4,3,1],[3,4,1],[2,5,4]]},
+  {type:'lick',title:'The same lick on C',over:'C',straight:true,tempo:100,notes:[[2,10,1],[3,7,1],[3,8,1],[3,9,1],[4,8,1],[4,10,1],[4,8,1],[3,9,1],[2,10,4]],note:'Five frets higher. Move the lick with the chord: that is how country players think.'},
+  {type:'lick',title:'And on D',over:'D',straight:true,tempo:100,notes:[[2,12,1],[3,9,1],[3,10,1],[3,11,1],[4,10,1],[4,12,1],[4,10,1],[3,11,1],[2,12,4]]},
+  {type:'prog',id:'pc3',title:'Backing in G',tempo:100,pattern:'boomchick',bars:[[oG],[oG],[oC],[oC],[oD],[oD],[oG],[oG]]}
+ ],
+ missions:[
+  ['Play the G major pentatonic box and end every run on G.'],
+  ['Learn country lick 1.'],
+  ['Play the lick on G, C and D, moving position with the chords in the loop.'],
+  ['Improvise in the G box over the loop, sliding into the 3rd at least once per bar.']
+ ]},
+{n:4,title:'Double stops',key:'Sixths and pedal steel bends',
+ intro:'Two notes at once, a 6th apart, sliding up and down the neck. It is the sound of a thousand country intros.',
+ blocks:[
+  {type:'text',h:'Sixths on the G and high E strings',html:'<p>Play the G string with the pick and the high E string with your middle finger, and skip the B string. The shapes are either straight across or slanted by one fret.</p>'},
+  {type:'lick',title:'Sixths in G, up and back',over:'G',straight:true,tempo:92,notes:[[3,4,1,{d:[5,3]}],[3,5,1,{d:[5,5]}],[3,7,1,{d:[5,7]}],[3,9,1,{d:[5,8]}],[3,7,1,{d:[5,7]}],[3,5,1,{d:[5,5]}],[3,4,2,{d:[5,3]}]]},
+  {type:'lick',title:'Pedal steel bend',over:'G',straight:true,tempo:80,notes:[[3,2,4,{b:2,d:[4,3]}],[5,3,4]],note:'Hold D on the B string still while you bend the G string from A up to B. Only one of the two notes moves, and that is the whole effect.'},
+  {type:'prog',id:'pc4',title:'Backing in G',tempo:96,pattern:'boomchick',bars:[[oG],[oG],[oC],[oC],[oD],[oD],[oG],[oG]]}
+ ],
+ missions:[
+  ['Play the sixths up and down, pick and middle finger together.'],
+  ['Practise the pedal steel bend until the B string note does not move at all.'],
+  ['Play the sixths lick over the G bars of the loop.'],
+  ['Find the same sixths for C by starting five frets higher.']
+ ]},
+{n:5,title:'Travis picking',key:'Thumb and fingers',
+ intro:'Your thumb keeps the boom-chick bass going on its own while your fingers add notes on top. It sounds like two guitars, and it takes about a week of slow practice to click.',
+ blocks:[
+  {type:'lick',title:'The pattern on C',over:'C',straight:true,tempo:80,notes:[[1,3,2,{d:[4,1]}],[2,2,1],[3,0,1],[1,3,1],[4,1,1],[2,2,1],[3,0,1]],note:'Hold a C chord. Thumb plays the A and D strings in turn, on every beat. Fingers fill the gaps on the G and B strings.'},
+  {type:'lick',title:'The pattern on G',over:'G',straight:true,tempo:80,notes:[[0,3,2,{d:[4,0]}],[2,0,1],[3,0,1],[0,3,1],[4,0,1],[2,0,1],[3,0,1]],note:'Same right hand. The thumb now alternates between the low E and D strings.'},
+  {type:'text',h:'How to learn it',html:'<p>First play only the thumb, four even notes per bar, until you can talk while doing it. Then add one finger note. Then the next. Do not speed up until the thumb never hesitates.</p>'},
+  {type:'prog',id:'pc5',title:'Backing: C and G',tempo:80,pattern:'long',bars:[[oC],[oC],[oG],[oG]]}
+ ],
+ missions:[
+  ['Thumb only on a C chord: A string, D string, A string, D string, for two minutes.'],
+  ['Add the finger notes on C, very slowly.'],
+  ['Learn the pattern on G.'],
+  ['Change between C and G every two bars with the loop, without the thumb stopping.']
+ ]}
+];
+
+const TRICKS=[
+{n:1,title:'Bends and vibrato',key:'The two things that make a solo sing',
+ intro:'Anyone can play the right notes. Bends that land in tune and a controlled vibrato are what make a guitar sound like a voice.',
+ blocks:[
+  {type:'text',h:'Bending in tune',html:'<p>A bend has a destination. Before you bend, play the target note two frets higher, remember it, then bend up until you match it. Push with three fingers together, not one.</p>'},
+  {type:'lick',title:'Bend and check',over:'A7',straight:true,tempo:72,notes:[[4,5,2],[3,7,2,{b:2}],[4,5,2],[3,7,2,{b:2}]],note:'Play E on the B string, then bend the D on the G string up to the same pitch. 7b means bend a whole step.'},
+  {type:'lick',title:'Unison bend',over:'A7',straight:true,tempo:72,notes:[[3,7,4,{b:2,d:[4,5]}],[3,9,4,{b:2,d:[4,7]}],[3,7,4,{b:2,d:[4,5]}]],note:'Both notes together. Bend the lower one until the wobble between them disappears.'},
+  {type:'text',h:'Vibrato',html:'<p>Vibrato is a small, even bend repeated in time. Rotate the wrist like turning a door handle, do not wiggle the finger. Practise it slowly against a click: four pulses per beat, on one note, for a full minute.</p>'}
+ ],
+ missions:[
+  ['Play Bend and check ten times. Use the Play it button as your reference pitch.'],
+  ['Play the unison bend and hold each one until it sounds like a single note.'],
+  ['Hold one note for four beats with slow, even vibrato. Repeat on five different notes.'],
+  ['Bend up, hold, add vibrato at the top, and release slowly. Five times.']
+ ]},
+{n:2,title:'Legato',key:'Hammer-ons, pull-offs and slides',
+ intro:'Pick fewer notes and let the fretting hand do the work. It is smoother, faster and less tiring than picking everything.',
+ blocks:[
+  {type:'lick',title:'Pull-off run down',over:'Am',straight:true,tempo:92,notes:[[5,8,1],[5,5,1],[4,8,1],[4,5,1],[3,7,1],[3,5,1],[2,7,1],[2,5,1],[2,7,4]],note:'Pick only the first note on each string and pull off to the second.'},
+  {type:'lick',title:'Hammer-on run up',over:'Am',straight:true,tempo:92,notes:[[2,5,1],[2,7,1],[3,5,1],[3,7,1],[4,5,1],[4,8,1],[5,5,1],[5,8,1],[5,5,4]],note:'Pick the first note on each string and hammer the second. Make both notes equally loud.'},
+  {type:'text',h:'Slides',html:'<p>A slide joins two positions without a gap. Try this: play fret 7 on the G string, slide to fret 9 without picking again, and you have moved from box 1 to box 2 of the pentatonic. Slide into the first note of a phrase from two frets below and it instantly sounds more deliberate.</p>'},
+  {type:'prog',id:'pt2',title:'Backing: A minor vamp',tempo:92,pattern:'four',bars:[[bAm7],[bAm7],[bDm7],[bAm7]]}
+ ],
+ missions:[
+  ['Play the pull-off run until the second note of each pair is as loud as the first.'],
+  ['Same for the hammer-on run.'],
+  ['Join them: up with hammer-ons, down with pull-offs, without stopping.'],
+  ['Improvise over the vamp, picking no more than one note per string.']
+ ]},
+{n:3,title:'Double stops and repeating licks',key:'More sound from fewer ideas',
+ intro:'Two cheap tricks that fill a room. Play two strings at once, and repeat a short figure until the band has to react.',
+ blocks:[
+  {type:'lick',title:'Rock and roll double stops',over:'A7',tempo:104,notes:[[4,5,1,{d:[5,5]}],[4,5,1,{d:[5,5]}],[3,7,1,{b:2}],[4,5,1,{d:[5,5]}],[4,5,1,{d:[5,5]}],[3,7,1,{b:2}],[4,5,1,{d:[5,5]}],[3,5,1],[2,7,4]],note:'Flatten your first finger across the B and high E strings at fret 5.'},
+  {type:'lick',title:'Three against four',over:'A7',straight:true,tempo:104,notes:[[5,8,1],[5,5,1],[4,8,1],[5,8,1],[5,5,1],[4,8,1],[5,8,1],[5,5,1],[4,8,4]],note:'A three-note figure repeated over a four-beat bar. The accent keeps shifting, which is why it builds tension.'},
+  {type:'text',h:'When to use them',html:'<p>Repeating licks belong at the peak of a solo. Hold one for two or four bars, then break out of it with a long bent note. Double stops work best low in the mix, as answers between vocal lines.</p>'},
+  {type:'prog',id:'pt3',title:'Backing: 12-bar blues in A',tempo:100,pattern:'four',bars:BLUES_A}
+ ],
+ missions:[
+  ['Learn the double stop lick.'],
+  ['Learn three against four and loop it for a full minute without losing the pulse.'],
+  ['Over the backing, play the repeating lick through bars 9 and 10, then end on one long note.'],
+  ['Make up your own three-note repeating figure from the same box.']
+ ]},
+{n:4,title:'Sequences',key:'Speed that sounds planned',
+ intro:'A sequence is a small pattern moved step by step through a scale. It turns five notes into a long run and it is the honest way to build speed.',
+ blocks:[
+  {type:'lick',title:'Pentatonic in threes, descending',over:'Am',straight:true,tempo:88,notes:[[5,8,1],[5,5,1],[4,8,1],[5,5,1],[4,8,1],[4,5,1],[4,8,1],[4,5,1],[3,7,1],[4,5,1],[3,7,1],[3,5,1],[3,7,1],[3,5,1],[2,7,1],[3,5,1],[2,7,4]],note:'Three notes down, step back one, three notes down again.'},
+  {type:'text',h:'How to get fast',html:'<ul><li>Find the tempo where you can play it perfectly three times in a row. That is your real speed today.</li><li>Raise the click by 4 and repeat. Stop for the day the first time it gets messy.</li><li>Accent the first note of every group so you always know where the beat is.</li></ul>'},
+  {type:'prog',id:'pt4',title:'Backing: A minor vamp',tempo:88,pattern:'four',bars:[[bAm7],[bAm7],[bDm7],[bAm7]]}
+ ],
+ missions:[
+  ['Learn the sequence slowly, with strict alternate picking.'],
+  ['Find your clean tempo and write it down.'],
+  ['Play the same idea going up instead of down.'],
+  ['Use four notes of the sequence as the ending of an improvised phrase over the vamp.']
+ ]},
+{n:5,title:'Out of the box',key:'The upper box and building a solo',
+ intro:'Most great blues and rock phrases come from a small cluster of notes above the main box. Add a plan for the whole solo and you stop noodling.',
+ blocks:[
+  {type:'board',title:'The upper box in A',dots:[[4,10,'R'],[3,9,'5'],[3,11,'6'],[4,12,'9'],[5,10,'4'],[5,8,'♭3'],[5,9,'3']],lo:8,hi:12,hint:'Orange is A on the B string. Your first finger lives on fret 10.'},
+  {type:'lick',title:'Upper box lick',over:'A7',tempo:88,notes:[[4,10,1],[5,10,1,{b:2}],[4,10,1],[4,12,1,{b:1}],[4,10,1],[3,11,1],[3,9,1],[4,10,1],[4,10,4]],note:'Whole step bend on the high E string, half step bend on the B string, and home to the root.'},
+  {type:'text',h:'A solo in four parts',html:'<ul><li>Bars 1 to 4: one short idea, low on the neck, lots of space.</li><li>Bars 5 to 8: the same idea again, changed slightly.</li><li>Bars 9 to 10: go high, into the upper box, with a repeating lick or a held bend.</li><li>Bars 11 to 12: come back down and land on the root.</li></ul>'},
+  {type:'prog',id:'pt5',title:'Backing: 12-bar blues in A',tempo:92,pattern:'four',bars:BLUES_A}
+ ],
+ missions:[
+  ['Find the upper box and play its notes slowly, saying which finger plays which fret.'],
+  ['Learn the upper box lick with both bends in tune.'],
+  ['Slide from box 1 into the upper box and back, using the G string.'],
+  ['Play one 12-bar solo that follows the four-part plan.']
+ ]}
+];
+
+// ---------- levels 6 to 8 of each extra course ----------
+const oEm=ch('Em',[0,2,2,0,0,0]),bBm=ch('Bm',[-1,2,4,4,3,2]);
+const bA9=ch('A9',[-1,12,11,12,12,-1]),bBb9=ch('Bb9',[-1,13,12,13,13,-1]);
+FRET.push(
+{n:6,title:'The major scale',key:'One string, then one position',
+ intro:'Every scale, chord and key is measured against the major scale. Learn its spacing along one string first, then see how the same notes fold into a box under your hand.',
+ blocks:[
+  {type:'text',h:'The spacing',html:'<p>From the root: two frets, two frets, one fret, two, two, two, one. Whole, whole, half, whole, whole, whole, half. Start on any note, follow that spacing, and you get its major scale.</p>'},
+  {type:'board',title:'C major along the A string',pcs:NAT,strings:[1],root:0,lo:3,hi:15,flat:true,hint:'Count the gaps: 2, 2, 1, 2, 2, 2, 1.'},
+  {type:'board',title:'C major in one position, frets 7 to 10',pcs:NAT,root:0,lo:7,hi:10,flat:true,hint:'The same seven notes, folded across six strings.'},
+  {type:'board',title:'C major in open position',pcs:NAT,root:0,lo:0,hi:3,flat:true,hint:'And again by the nut.'},
+  {type:'text',h:'The relative minor',html:'<p>Play the same notes but treat A as home and you have A minor. Every major key shares its notes with the minor key three frets below its root. That is why the G major pentatonic and the E minor pentatonic are the same shape.</p>'},
+  {type:'quiz',id:'qf6',mode:'name',title:'Name the note around the 7th fret',strings:[0,1,2,3,4,5],lo:5,hi:10,naturals:true}
+ ],
+ missions:[
+  ['Play C major up the A string from fret 3 to fret 15, saying the gaps: two, two, one, two, two, two, one.'],
+  ['Use the same spacing to play G major along the low E string and D major along the D string.'],
+  ['Play the C major box at frets 7 to 10, up and down, saying the note names.'],
+  ['Get a streak of 12 in the quiz.']
+ ]},
+{n:7,title:'Keys by number',key:'Where the chords of a key live',
+ intro:'Musicians call chords by number so a song can move to any key. On the neck, the six main chords of a key always sit in the same small pattern of root notes.',
+ blocks:[
+  {type:'board',title:'The roots of the key of G',dots:[[0,3,'I'],[1,3,'IV'],[1,5,'V'],[0,5,'ii'],[0,7,'iii'],[1,7,'vi']],lo:2,hi:8,hint:'Orange is I. IV is straight across, V is two frets above IV.'},
+  {type:'text',h:'Major and minor',html:'<p>I, IV and V are major chords. ii, iii and vi are minor. In G that gives G, C and D major, and A minor, B minor and E minor. Slide the whole pattern up two frets and you have the same six chords in the key of A.</p>'},
+  {type:'chords',h:'The six chords in G',chords:[oG,oAm,bBm,oC,oD,oEm]},
+  {type:'prog',id:'pf7',title:'I vi IV V in G',tempo:84,pattern:'long',bars:[[oG],[oEm],[oC],[oD]],note:'Four chords that carry thousands of songs. Say the numbers as they go by.'}
+ ],
+ missions:[
+  ['Play just the root notes of I, IV and V in G, then in A, then in C.'],
+  ['Play the six chords of G in number order and say major or minor for each.'],
+  ['Play I vi IV V with the loop, then work out the same four chords in the key of A.'],
+  ['Take a song you know and write its chords as numbers.']
+ ]},
+{n:8,title:'The daily workout',key:'Five minutes that keep it all',
+ intro:'Fretboard knowledge fades if you do not use it. This level is a routine short enough to do every day before you play anything else.',
+ blocks:[
+  {type:'text',h:'The routine',html:'<ul><li>One minute: pick a note and play it on all six strings, low to high and back.</li><li>One minute: pick a root and play root, 3rd, 5th in three different places.</li><li>One minute: play a major scale along a single string, saying the names.</li><li>Two minutes: the two quizzes below, as fast as you can stay accurate.</li></ul>'},
+  {type:'board',title:'Every A up to fret 12',pcs:[9],root:9,lo:0,hi:12,flat:true,hint:'One on each string. Octave shapes connect them.'},
+  {type:'quiz',id:'qf8a',mode:'find',title:'Find any note',strings:[0,1,2,3,4,5],lo:0,hi:12,naturals:false},
+  {type:'quiz',id:'qf8b',mode:'name',title:'Name any note',strings:[0,1,2,3,4,5],lo:0,hi:12,naturals:false}
+ ],
+ missions:[
+  ['Do the full routine once with the note A.'],
+  ['Do it again with B♭, a note with no open string to lean on.'],
+  ['Get 25 right in Find any note.'],
+  ['Get a streak of 20 in Name any note.']
+ ]}
+);
+ARP.push(
+{n:6,title:'Ninths',key:'One more note on top',
+ intro:'Stack one more 3rd on a 7th arpeggio and you reach the 9th. Five notes, a wider sound, and the same three families as before.',
+ blocks:[
+  {type:'text',h:'Where the 9th is',html:'<p>The 9th is the 2nd note of the scale, one octave up. From any root it sits two frets above the octave. Add it and the arpeggio stops sounding like an exercise and starts sounding like a melody.</p>'},
+  {type:'board',title:'Cmaj9: C E G B D',pcs:[0,4,7,11,2],root:0,lo:2,hi:5,flat:true},
+  {type:'board',title:'C9: C E G B♭ D',pcs:[0,4,7,10,2],root:0,lo:2,hi:5,flat:true},
+  {type:'board',title:'Cm9: C E♭ G B♭ D',pcs:[0,3,7,10,2],root:0,lo:3,hi:6,flat:true},
+  {type:'lick',title:'Pattern 4: Cmaj9 up and back',over:'Cmaj7',straight:true,tempo:90,notes:[[1,3,1],[2,2,1],[2,5,1],[3,4,1],[4,3,1],[3,4,1],[2,5,1],[2,2,1],[1,3,4]]}
+ ],
+ missions:[
+  ['Play each of the three ninth arpeggios slowly and name the top note.'],
+  ['Learn pattern 4.'],
+  ['Play Cmaj9, then move two frets up and play Dm9 by lowering the 3rd and the 7th.'],
+  ['Play Dm9, G9 and Cmaj9 in a row. That is a ii V I in arpeggios.']
+ ]},
+{n:7,title:'Diminished and augmented',key:'The symmetrical ones',
+ intro:'Two arpeggios built from equal steps. Because every note is the same distance from the next, one shape repeats up the neck without changing.',
+ blocks:[
+  {type:'board',title:'G♯ diminished 7th: every note three frets apart',pcs:[8,11,2,5],root:8,lo:3,hi:7,flat:false,hint:'Move this whole shape up three frets and it is the same four notes.'},
+  {type:'board',title:'C augmented: every note four frets apart',pcs:[0,4,8],root:0,lo:2,hi:6,flat:false,hint:'Move it up four frets and it is the same three notes.'},
+  {type:'text',h:'What they are for',html:'<p>The diminished 7th is the tension chord of minor keys. Play it a half step below the chord you are heading to, or over the V chord: G♯ diminished over E7 leads straight into A minor. Augmented does the same job in a brighter way, usually for one bar before a resolution.</p>'},
+  {type:'lick',title:'Pattern 5: diminished run into A minor',over:'E7 | Am',straight:true,tempo:88,notes:[[0,4,1],[1,2,1],[1,5,1],[2,3,1],[2,6,1],[3,4,1],[3,7,1],[4,6,1],[5,5,4]],note:'Eight notes of G♯ diminished, landing on A.'}
+ ],
+ missions:[
+  ['Play the diminished shape, then move it up three frets twice. Listen: same chord each time.'],
+  ['Play the augmented shape and move it up four frets.'],
+  ['Learn pattern 5.'],
+  ['Play an E7 chord, then pattern 5, then an A minor chord. Hear the tension and release.']
+ ]},
+{n:8,title:'Arpeggios in real music',key:'Picking patterns and borrowed shapes',
+ intro:'Two ways arpeggios show up in songs: as picked chord accompaniment, and as a trick for getting richer sounds from shapes you already know.',
+ blocks:[
+  {type:'lick',title:'Broken chords: A minor to C',over:'Am | C',straight:true,tempo:84,notes:[[1,0,1],[2,2,1],[3,2,1],[4,1,1],[5,0,1],[4,1,1],[3,2,1],[2,2,1],[1,3,1],[2,2,1],[3,0,1],[4,1,1],[5,0,1],[4,1,1],[3,0,1],[2,2,1]],note:'Hold the chord and let every note ring into the next. This is the ballad picking pattern behind countless intros.'},
+  {type:'text',h:'Borrowing a shape',html:'<p>Play an arpeggio from the 3rd of the chord instead of the root. Over C major, play E minor 7: E G B D. Against the C in the bass you hear the 3rd, 5th, 7th and 9th, which is a Cmaj9 sound from a shape you learned in level 3. It works for any chord: start the arpeggio on its 3rd.</p>'},
+  {type:'board',title:'Em7 arpeggio: play it over C',pcs:[4,7,11,2],root:4,lo:2,hi:5,flat:true,hint:'Orange is E, the 3rd of C.'},
+  {type:'prog',id:'pa8',title:'Backing: C major vamp',tempo:80,pattern:'long',bars:[[Cmaj7f],[Cmaj7f]],note:'Play the Em7 arpeggio over it, then the plain C major one, and compare.'}
+ ],
+ missions:[
+  ['Learn the broken chord pattern on A minor, then on C.'],
+  ['Use the same picking order on F and G chords.'],
+  ['Over the C vamp, alternate between the C major arpeggio and the Em7 arpeggio.'],
+  ['Over an A minor chord, play a C major 7 arpeggio. Same idea, minor flavour.']
+ ]}
+);
+BLUES.push(
+{n:6,title:'Soloing: the five boxes',key:'The whole neck in A',
+ intro:'Box 1 is one fifth of the picture. The same five notes continue up the neck in four more shapes, and each has its own licks.',
+ blocks:[
+  {type:'board',title:'Box 1, frets 5 to 8',pcs:[9,0,2,4,7],root:9,lo:5,hi:8,flat:true},
+  {type:'board',title:'Box 2, frets 7 to 10',pcs:[9,0,2,4,7],root:9,lo:7,hi:10,flat:true},
+  {type:'board',title:'Box 3, frets 9 to 13',pcs:[9,0,2,4,7],root:9,lo:9,hi:13,flat:true},
+  {type:'board',title:'Box 4, frets 12 to 15',pcs:[9,0,2,4,7],root:9,lo:12,hi:15,flat:true},
+  {type:'board',title:'Box 5, frets 14 to 17',pcs:[9,0,2,4,7],root:9,lo:14,hi:17,flat:true,hint:'One octave above this box, box 1 starts again at fret 17.'},
+  {type:'lick',title:'Climbing through three boxes',over:'A7',tempo:88,notes:[[3,5,1],[3,7,1],[3,9,1],[4,8,1],[4,10,1],[5,8,1],[5,10,1],[5,12,1],[4,10,4]],note:'Slide up the G string from 7 to 9 and keep climbing. End on the A at fret 10.'},
+  {type:'prog',id:'pb6',title:'Backing: 12-bar blues in A',tempo:88,pattern:'four',bars:BLUES_A}
+ ],
+ missions:[
+  ['Play box 2 up and down. Find the two A notes in it.'],
+  ['Play boxes 3, 4 and 5 the same way. One per session is enough.'],
+  ['Learn the climbing lick.'],
+  ['Solo over the loop using a different box for each chorus.']
+ ]},
+{n:7,title:'Soloing: one full chorus',key:'A solo to learn note for note',
+ intro:'Twelve bars written out in full. It uses only things from earlier levels: the minor to major move, chord tones on D7 and E7, a bend and the turnaround.',
+ blocks:[
+  {type:'lick',title:'Solo study in A',over:'A7 A7 A7 A7 | D7 D7 A7 A7 | E7 D7 A7 E7',tempo:88,notes:[
+   [3,5,1],[3,6,1],[4,5,2],[5,5,4],
+   [4,8,2],[4,5,2],[3,7,1,{b:2}],[3,5,1],[2,7,2],
+   [3,5,1],[3,6,1],[4,5,2],[4,7,4],
+   [4,5,2],[3,6,2],[2,7,4],
+   [2,4,2],[3,5,2],[4,3,4],
+   [4,3,2],[3,5,2],[3,7,4,{b:2}],
+   [3,6,2],[4,5,2],[5,5,4],
+   [5,8,2],[5,5,2],[4,8,2],[4,5,2],
+   [2,6,2],[3,4,2],[4,5,4],
+   [2,4,2],[3,5,2],[4,3,2],[3,5,2],
+   [2,7,1],[5,5,1],[2,5,1],[5,5,1],[2,4,1],[5,5,1],[2,3,1],[5,5,1],
+   [2,2,8]],note:'One bar per group between the lines. Bars 5 and 6 aim at F♯, the 3rd of D7. Bar 9 aims at G♯, the 3rd of E7.'},
+  {type:'text',h:'How to learn a solo',html:'<p>Four bars a day. Sing each phrase before you play it. When you have all twelve, play it with the loop, then play it again and change one phrase. After a week none of it will be the original and all of it will be yours.</p>'},
+  {type:'prog',id:'pb7',title:'Backing: 12-bar blues in A',tempo:88,pattern:'four',bars:BLUES_A}
+ ],
+ missions:[
+  ['Learn bars 1 to 4 of the solo study.'],
+  ['Learn bars 5 to 8.'],
+  ['Learn bars 9 to 12 and play the whole chorus with the loop.'],
+  ['Play it again and replace bars 1 to 4 with your own idea.']
+ ]},
+{n:8,title:'Soloing: upper box, intros and endings',key:'Sounding like you have done this before',
+ intro:'The small box above box 2 is where the sweetest blues phrases come from. Add a way to start a tune and a way to end one, and you can sit in at a jam.',
+ blocks:[
+  {type:'board',title:'The upper box in A',dots:[[4,10,'R'],[3,9,'5'],[3,11,'6'],[4,12,'9'],[5,10,'4'],[5,8,'♭3'],[5,9,'3']],lo:8,hi:12,hint:'Orange is A on the B string. Keep your first finger on fret 10.'},
+  {type:'lick',title:'Upper box phrase',over:'A7',tempo:84,notes:[[4,10,2],[5,10,2,{b:2}],[4,10,1],[4,12,1,{b:1}],[4,10,2],[3,11,1],[3,9,1],[4,10,6]],note:'Few notes, two bends, lots of root. Add vibrato to every long note.'},
+  {type:'text',h:'Starting',html:'<p>The simplest intro is to play the last four bars of the form: E7, D7, A7, E7. Everyone knows where bar 1 is when it ends. Count it in and start soloing on the last beat before the top.</p>'},
+  {type:'chords',h:'Ending',note:'On the last bar, hit the chord one fret above home, then slide down to home and let it ring. In A that is B♭9 to A9.',chords:[bBb9,bA9]},
+  {type:'prog',id:'pb8',title:'Backing: 12-bar blues in A',tempo:88,pattern:'four',bars:BLUES_A}
+ ],
+ missions:[
+  ['Learn the upper box phrase with both bends in tune.'],
+  ['Slide from box 1 to the upper box along the G string and back.'],
+  ['Play B♭9 to A9 as an ending after one chorus of the loop.'],
+  ['Play three choruses: box 1, then upper box, then a mix, and finish with the ending.']
+ ]}
+);
+COUNTRY.push(
+{n:6,title:'Chicken picking',key:'Clucks, snaps and hybrid picking',
+ intro:'The sharp, percussive lead sound of country guitar. It comes from the picking hand: a pick and two fingers working together, with dead notes between the real ones.',
+ blocks:[
+  {type:'text',h:'Hybrid picking',html:'<p>Hold the pick as usual and use your middle and ring fingers for the higher strings. The pick takes notes on the low side of a lick, the fingers take the high side. Fingers pull the string away from the body and let it snap back, which is where the bite comes from.</p>'},
+  {type:'text',h:'The cluck',html:'<p>A cluck is a note with no pitch. Pick the string while the fretting finger rests on it without pressing down, or touch the string with your middle finger a split second before the pick hits. In the tabs below, an x after the fret number means a cluck.</p>'},
+  {type:'lick',title:'Cluck exercise',over:'A',straight:true,tempo:92,notes:[[3,7,1,{x:1}],[3,7,1],[3,7,1,{x:1}],[3,7,1],[3,7,1,{x:1}],[3,7,1],[3,7,1,{x:1}],[3,7,1]],note:'Dead, live, dead, live. Pick plays the dead note, middle finger snaps the live one.'},
+  {type:'lick',title:'Chicken lick 1 in A',over:'A',straight:true,tempo:96,notes:[[3,7,1,{x:1}],[3,7,1,{b:2}],[4,5,1],[3,7,1,{x:1}],[3,7,1,{b:2}],[4,5,1],[3,6,1],[2,7,1],[2,7,4]],note:'Cluck, bend, then the B string with a finger. Keep every note short.'},
+  {type:'lick',title:'Chicken lick 2: snapped double stops',over:'A',straight:true,tempo:96,notes:[[2,7,1,{x:1}],[3,6,1,{d:[4,5]}],[2,7,1,{x:1}],[3,6,1,{d:[4,5]}],[2,7,1,{x:1}],[3,9,1,{d:[4,10]}],[3,6,2,{d:[4,5]}]],note:'Pick clucks on the D string, two fingers snap the G and B strings together.'},
+  {type:'prog',id:'pc6',title:'Backing in A',tempo:104,pattern:'boomchick',bars:[[oA],[oA],[oD],[oD],[oE7],[oE7],[oA],[oA]]}
+ ],
+ missions:[
+  ['Play any scale you know with pick and middle finger alternating.'],
+  ['Play the cluck exercise until dead and live notes are clearly different.'],
+  ['Learn chicken lick 1.'],
+  ['Learn chicken lick 2 and play both over the A bars of the loop.']
+ ]},
+{n:7,title:'Country soloing',key:'Follow the chords, end with a run',
+ intro:'A country solo changes scale every time the chord changes. That sounds hard, but you already have the tool: one lick, moved to wherever the chord is.',
+ blocks:[
+  {type:'board',title:'The country scale in G',pcs:[7,9,10,11,2,4,5],root:7,lo:2,hi:5,flat:true,hint:'Major pentatonic plus B♭ and F, the two blue notes that give it grit.'},
+  {type:'text',h:'Three rules',html:'<ul><li>When the chord changes, move your hand to that chord. C is five frets above G, D is seven.</li><li>Land on the 3rd of the new chord, sliding in from a fret below.</li><li>Finish with a run that everyone recognises.</li></ul>'},
+  {type:'lick',title:'The G run',over:'G',straight:true,tempo:100,notes:[[0,3,1],[1,0,1],[1,1,1],[1,2,1],[2,0,1],[2,2,1],[3,0,2]],note:'The most famous ending in bluegrass and country. Use it whenever a phrase lands on G.'},
+  {type:'lick',title:'Solo study: eight bars in G',over:'G G | C C | D D | G G',straight:true,tempo:100,notes:[
+   [2,5,1],[3,2,1],[3,3,1],[3,4,1],[4,3,1],[4,5,1],[4,3,1],[3,4,1],
+   [2,5,2],[3,4,2],[4,3,2],[3,4,2],
+   [2,10,1],[3,7,1],[3,8,1],[3,9,1],[4,8,1],[4,10,1],[4,8,1],[3,9,1],
+   [2,10,2],[3,9,2],[4,8,4],
+   [2,12,1],[3,9,1],[3,10,1],[3,11,1],[4,10,1],[4,12,1],[4,10,1],[3,11,1],
+   [4,10,2],[3,11,2],[3,9,2],[2,12,2],
+   [0,3,1],[1,0,1],[1,1,1],[1,2,1],[2,0,1],[2,2,1],[3,0,2],
+   [0,3,8]],note:'The lick from level 3 on G, on C and on D, each followed by a plain chord tone phrase, then the G run home.'},
+  {type:'prog',id:'pc7',title:'Backing in G',tempo:100,pattern:'boomchick',bars:[[oG],[oG],[oC],[oC],[oD],[oD],[oG],[oG]]}
+ ],
+ missions:[
+  ['Play the country scale and compare it with the plain major pentatonic.'],
+  ['Learn the G run.'],
+  ['Learn the solo study, two bars at a time.'],
+  ['Play the solo study with the loop, then replace bars 3 and 4 with your own phrase.']
+ ]},
+{n:8,title:'Rolls and open strings',key:'Banjo tricks on guitar',
+ intro:'Fast country playing leans on open strings. They ring while your fretting hand moves, so a few notes sound like a lot.',
+ blocks:[
+  {type:'lick',title:'Forward roll on G',over:'G',straight:true,tempo:100,notes:[[2,0,1],[3,0,1],[4,0,1],[2,0,1],[3,0,1],[4,0,1],[2,0,1],[3,0,1]],note:'Pick, middle, ring, over and over. Three notes against a four-beat bar, like a banjo.'},
+  {type:'lick',title:'Roll with a melody',over:'G | C',straight:true,tempo:100,notes:[[2,0,1],[3,0,1],[4,0,1],[2,2,1],[3,0,1],[4,0,1],[2,4,1],[3,0,1],[2,5,1],[3,0,1],[4,1,1],[2,5,1],[3,0,1],[4,1,1],[2,5,1],[3,0,1]],note:'The D string walks up E, F♯, G while the open G and B strings keep rolling.'},
+  {type:'lick',title:'Open string cascade',over:'G',straight:true,tempo:104,notes:[[5,3,1],[5,0,1],[4,3,1],[4,0,1],[3,2,1],[3,0,1],[2,2,1],[2,0,1],[0,3,4]],note:'Pull off from each fretted note to the open string below it. Let everything ring.'},
+  {type:'prog',id:'pc8',title:'Backing in G',tempo:104,pattern:'boomchick',bars:[[oG],[oG],[oC],[oG],[oD],[oD],[oG],[oG]]}
+ ],
+ missions:[
+  ['Play the forward roll for two minutes without the order breaking.'],
+  ['Learn the roll with a melody.'],
+  ['Learn the open string cascade and use it as an ending.'],
+  ['Play eight bars over the loop: rolls on G, anything on C and D, cascade to finish.']
+ ]}
+);
+TRICKS.push(
+{n:6,title:'Tapping',key:'A third hand on the neck',
+ intro:'Tapping is a hammer-on and pull-off done with the picking hand. It lets you reach notes far apart at speeds no picking can match, and it is easier than it looks.',
+ blocks:[
+  {type:'text',h:'The motion',html:'<p>Tap the string firmly with the tip of your middle finger, right behind the fret, then flick it slightly sideways as you lift so the lower note sounds. Your fretting hand does an ordinary hammer-on for the third note. Rest the heel of the tapping hand on the lower strings to keep them quiet.</p>'},
+  {type:'lick',title:'Tapping lick in A minor',over:'Am',straight:true,tempo:100,notes:[[5,12,1,{t:1}],[5,5,1],[5,8,1],[5,12,1,{t:1}],[5,5,1],[5,8,1],[5,12,1,{t:1}],[5,5,1],[5,13,1,{t:1}],[5,5,1],[5,8,1],[5,13,1,{t:1}],[5,5,1],[5,8,1],[5,12,2,{t:1}]],note:'A t after the fret number means tap. Tap, pull off to fret 5, hammer on to fret 8, repeat. The second bar moves the tap up one fret.'},
+  {type:'text',h:'Pinch harmonics',html:'<p>While you are at it, the squeal: let the side of your thumb brush the string in the same motion as the pick. Use the bridge pickup and some gain, pick over the spot between the pickups, and move a few millimetres until the note jumps an octave or two.</p>'}
+ ],
+ missions:[
+  ['Tap fret 12 on the high E string and pull off to the open string, twenty times, evenly.'],
+  ['Learn the first bar of the tapping lick.'],
+  ['Learn the second bar and join them.'],
+  ['Move the whole lick to the B string.']
+ ]},
+{n:7,title:'Pedal tones and string skipping',key:'Wide intervals, big sound',
+ intro:'Two ways to stop your lines running up and down like a scale. Keep returning to one note, or jump over a string.',
+ blocks:[
+  {type:'lick',title:'Pedal tone lick',over:'Am',straight:true,tempo:96,notes:[[4,8,1],[5,5,1],[4,6,1],[5,5,1],[4,5,1],[5,5,1],[3,7,1],[5,5,1],[3,5,4]],note:'A melody walks down on the lower strings while the high A keeps answering. Alternate pick and middle finger, or strict down-up.'},
+  {type:'lick',title:'String skipping lick',over:'Am',straight:true,tempo:92,notes:[[2,7,1],[4,5,1],[2,7,1],[4,8,1],[3,5,1],[5,5,1],[3,7,1],[5,8,1],[5,5,4]],note:'Every pair of notes jumps over a string. Keep the pick close to the strings and mute the one you skip.'},
+  {type:'prog',id:'pt7',title:'Backing: A minor vamp',tempo:92,pattern:'four',bars:[[bAm7],[bAm7],[bDm7],[bAm7]]}
+ ],
+ missions:[
+  ['Learn the pedal tone lick.'],
+  ['Learn the string skipping lick slowly, watching the picking hand.'],
+  ['Make your own pedal lick: keep the open high E string as the pedal and move notes on the B string.'],
+  ['Use one of the two licks in a phrase over the vamp.']
+ ]},
+{n:8,title:'A lick library',key:'Six licks to steal',
+ intro:'Six short licks in A from different styles. Learn them exactly, then change one note, then change the rhythm. That is how every player builds a vocabulary.',
+ blocks:[
+  {type:'lick',title:'Rock ending',over:'A',straight:true,tempo:100,notes:[[5,5,1],[4,8,1],[4,5,1],[3,7,1,{b:2}],[3,5,1],[2,7,1],[2,5,1],[1,7,1],[0,5,4]],note:'Straight down box 1 to the low root.'},
+  {type:'lick',title:'Blues opener',over:'A7',tempo:88,notes:[[3,7,2,{b:2}],[3,7,1,{b:2}],[3,5,1],[2,7,4]],note:'Two bends and home. Start a solo with this and leave a bar of silence after it.'},
+  {type:'lick',title:'Country line',over:'A',straight:true,tempo:100,notes:[[3,6,1],[4,5,1],[5,5,1],[4,7,1],[4,5,1],[3,6,1],[3,4,1],[2,7,1],[2,7,4]],note:'All major: 3rd, 5th, root, 6th and back.'},
+  {type:'lick',title:'Jazz enclosure',over:'A7',tempo:96,notes:[[3,7,1],[3,5,1],[3,6,1],[4,5,1],[4,8,1],[4,7,1],[4,5,1],[3,6,1],[2,7,4]],note:'D and C surround the C♯ before landing on it.'},
+  {type:'lick',title:'Sliding double stops',over:'A',tempo:92,notes:[[3,6,1,{d:[4,5]}],[3,6,1,{d:[4,5]}],[4,7,1],[4,5,1],[3,6,2,{d:[4,5]}],[2,7,2]],note:'Two fingers on the G and B strings, with the little finger adding the 6th.'},
+  {type:'lick',title:'Descending fours',over:'Am',straight:true,tempo:92,notes:[[5,8,1],[5,5,1],[4,8,1],[4,5,1],[5,5,1],[4,8,1],[4,5,1],[3,7,1],[4,8,1],[4,5,1],[3,7,1],[3,5,1],[4,5,1],[3,7,1],[3,5,1],[2,7,1],[2,7,4]],note:'Four notes down, step back, four notes down.'},
+  {type:'prog',id:'pt8',title:'Backing: 12-bar blues in A',tempo:96,pattern:'four',bars:BLUES_A}
+ ],
+ missions:[
+  ['Learn two licks from the library exactly as written.'],
+  ['Learn two more.'],
+  ['Play each lick you know starting on a different beat of the bar.'],
+  ['Solo over the loop using at least three library licks, with your own notes in between.']
+ ]}
+);
+
+// ---------- CAGED and speed training ----------
+const gE=ch('G',[3,5,5,4,3,3]),gD=ch('G',[-1,-1,5,7,8,7]),gC=ch('G',[-1,10,9,7,8,7]),gA=ch('G',[-1,10,12,12,12,10]);
+const mvD=ch('D',[-1,5,4,2,3,2]),mvB=ch('B',[-1,2,4,4,4,2]),mvA=ch('A',[5,4,2,2,2,5]),mvE=ch('E',[-1,-1,2,4,5,4]);
+const amE=ch('Am',[5,7,7,5,5,5]),amD=ch('Am',[-1,-1,7,9,10,8]),amC=ch('Am',[-1,12,10,9,10,-1]),amG=ch('Am',[5,3,2,2,-1,-1]);
+const c7A=ch('C7',[-1,3,5,3,5,3]),c7G=ch('C7',[-1,-1,5,5,5,6]),c7E=ch('C7',[8,10,8,9,8,8]),c7D=ch('C7',[-1,-1,10,12,11,12]);
+const pF=ch('F',[-1,8,10,10,10,8]);
+const C_PENT=[0,2,4,7,9],C_TRI=[0,4,7];
+const five=(pcs,what)=>[['C shape',0,3],['A shape',2,5],['G shape',4,8],['E shape',7,10],['D shape',9,13]].map(x=>({type:'board',title:what+' in the '+x[0]+', frets '+x[1]+' to '+x[2],pcs,root:0,lo:x[1],hi:x[2],flat:true}));
+
+const CAGED=[
+{n:1,title:'Five shapes, one chord',key:'C major up the neck',
+ intro:'CAGED is a map. The five open chord shapes you learned first, C, A, G, E and D, are also the five ways any chord can be played, and they join end to end along the neck.',
+ blocks:[
+  {type:'chords',h:'C major, five times',note:'Left to right these climb the neck. The orange dots are all the note C. Notice that each shape begins on the frets where the one before it ended.',chords:[named(oC,'C shape'),named(cgA,'A shape'),named(cgG,'G shape'),named(cgE,'E shape'),named(cgD,'D shape')]},
+  {type:'text',h:'Why the name',html:'<p>The A shape is what an open A chord looks like when a barre replaces the nut. The G shape is an open G chord pushed up the neck, and so on. The order C, A, G, E, D never changes, which is where the word comes from.</p>'},
+  {type:'board',title:'Every C, E and G up to fret 12',pcs:C_TRI,root:0,lo:0,hi:12,flat:true,hint:'All five shapes are inside this map.'}
+ ],
+ missions:[
+  ['Play the five C shapes in order, up the neck and back. Partial shapes are fine for the G and D shapes.'],
+  ['In each shape, play only the orange root notes.'],
+  ['Say the shape names out loud as you change: C, A, G, E, D.'],
+  ['Play the five shapes with a strum each, in time, at any slow tempo.']
+ ]},
+{n:2,title:'Any chord, five places',key:'Moving the shapes',
+ intro:'Every shape is movable. Slide it until its root sits on the note you want, and you have that chord. For a different chord, the order starts from a different letter but still runs through CAGED.',
+ blocks:[
+  {type:'chords',h:'Each shape as a different chord',note:'The same five shapes, each moved two frets up from its open chord. You already know two of them as barre chords.',chords:[named(mvD,'D (C shape)'),named(mvB,'B (A shape)'),named(mvA,'A (G shape)'),named(oF,'F (E shape)'),named(mvE,'E (D shape)')]},
+  {type:'chords',h:'G major, five times',note:'Starting from the open G chord, the order is G, E, D, C, A.',chords:[named(oG,'G shape'),named(gE,'E shape'),named(gD,'D shape'),named(gC,'C shape'),named(gA,'A shape')]},
+  {type:'text',h:'Finding your place',html:'<p>The E and G shapes have their root on the low E string. The A and C shapes have it on the A string. The D shape has it on the D string. Find the root on the right string and the shape falls into place around it.</p>'}
+ ],
+ missions:[
+  ['Play G major in all five shapes, in the order G, E, D, C, A.'],
+  ['Do the same for D major. The order starts D, C, A, G, E.'],
+  ['Pick any chord and find the two shapes nearest the 7th fret.'],
+  ['Play A, D and E using only the shapes between frets 4 and 7.']
+ ]},
+{n:3,title:'Minor shapes',key:'A minor up the neck',
+ intro:'Lower the 3rd in each shape and you get the five minor forms. Three of them are everyday chords, two are mostly used as small fragments.',
+ blocks:[
+  {type:'chords',h:'A minor, five times',note:'The G shape is shown as a four-string fragment because the full version is too awkward to be useful.',chords:[named(oAm,'A shape'),named(amG,'G shape'),named(amE,'E shape'),named(amD,'D shape'),named(amC,'C shape')]},
+  {type:'text',h:'Spot the change',html:'<p>Play each minor shape next to its major twin and find the one note that moved down a fret. That note is the 3rd. Knowing where it sits in every shape is the most useful single fact in this course.</p>'},
+  {type:'board',title:'Every A, C and E up to fret 12',pcs:[9,0,4],root:9,lo:0,hi:12,flat:true,hint:'The minor map.'}
+ ],
+ missions:[
+  ['Play the five A minor shapes up the neck and back.'],
+  ['For the E, A and D shapes, switch between major and minor and watch the 3rd move.'],
+  ['Find E minor in three shapes.'],
+  ['Play Am, Dm and Em without leaving frets 5 to 8.']
+ ]},
+{n:4,title:'A scale around each shape',key:'The major scale in five positions',
+ intro:'Each chord shape sits inside a scale position. Learn the scale as the chord plus the notes between, and you never play a scale without knowing what chord it belongs to.',
+ blocks:[
+  {type:'text',h:'How to practise them',html:'<p>For each position: strum the chord shape, play the scale up and down starting and ending on the orange root, then strum the chord again. One position per session is plenty.</p>'},
+  ...five(NAT,'C major scale')
+ ],
+ missions:[
+  ['Play the scale in the C shape and the A shape, with the chord before and after.'],
+  ['Same for the G shape and the E shape.'],
+  ['Same for the D shape, then play all five in a row.'],
+  ['Move the E shape position down to fret 2 and play it as G major.']
+ ]},
+{n:5,title:'Pentatonics are CAGED too',key:'Five boxes, five shapes',
+ intro:'The five pentatonic boxes you may know by number are the same five positions with two notes left out. That links every rock lick you know to a chord shape.',
+ blocks:[
+  ...five(C_PENT,'C major pentatonic'),
+  {type:'text',h:'The minor connection',html:'<p>C major pentatonic and A minor pentatonic are the same five notes. The box every rock player learns first, A minor at fret 5, is the G shape of C major. So when you play that box over a C chord, the C on the G string, fret 5, is home, not the A.</p>'}
+ ],
+ missions:[
+  ['Play the pentatonic in the G shape and recognise it as your A minor box.'],
+  ['Play the E shape and D shape boxes, strumming the chord shape first each time.'],
+  ['Play the C shape and A shape boxes.'],
+  ['Play one lick you already know in two different boxes.']
+ ]},
+{n:6,title:'Chord tones in every position',key:'Root, 3rd and 5th',
+ intro:'Scales tell you which notes are allowed. Chord tones tell you which ones sound finished. In each position, three notes do most of the work.',
+ blocks:[
+  ...five(C_TRI,'C major triad'),
+  {type:'text',h:'Use it in a solo',html:'<p>Play anything from the pentatonic box, but end every phrase on one of these three notes. Ending on the root sounds final, the 3rd sounds sweet, the 5th sounds open. Try all three endings on the same phrase.</p>'},
+  {type:'prog',id:'pg6',title:'Backing: C major vamp',tempo:84,pattern:'long',bars:[[cgE],[cgE],[pF],[cgE]]}
+ ],
+ missions:[
+  ['Play the triad notes in each of the five positions.'],
+  ['In the E shape position, improvise and end every phrase on a C.'],
+  ['Same, ending every phrase on an E, the 3rd.'],
+  ['Do the same in the A shape position over the backing loop.']
+ ]},
+{n:7,title:'Sevenths and changes in one position',key:'Staying put while the chords move',
+ intro:'The real payoff: play a whole song in one area of the neck, because every chord has a shape nearby.',
+ blocks:[
+  {type:'chords',h:'C7, five times',note:'Each one is the major shape with one root lowered two frets to the flat 7th.',chords:[named(oC7,'C shape'),named(c7A,'A shape'),named(c7G,'G shape'),named(c7E,'E shape'),named(c7D,'D shape')]},
+  {type:'chords',h:'C, F and G around the 8th fret',note:'C with the E shape, F with the A shape, G with the C shape. Three chords, one hand position.',chords:[named(cgE,'C (E shape)'),named(pF,'F (A shape)'),named(gC,'G (C shape)')]},
+  {type:'prog',id:'pg7',title:'C, F, G, C without moving',tempo:84,pattern:'long',bars:[[cgE],[pF],[gC],[cgE]]}
+ ],
+ missions:[
+  ['Play C7 in the five shapes.'],
+  ['Play C, F and G around the 8th fret with the loop.'],
+  ['Find the same three chords around the 3rd fret, using different shapes.'],
+  ['Take a three-chord song and play it once around fret 3 and once around fret 8.']
+ ]},
+{n:8,title:'The whole neck',key:'Connecting everything',
+ intro:'The last step is moving between positions without thinking. Short, repeatable drills do it faster than anything else.',
+ blocks:[
+  {type:'text',h:'Three drills',html:'<ul><li>Chord ladder: play one chord in all five shapes up and back, in time, one strum each.</li><li>Scale ladder: play four notes of the scale in each position, then shift to the next.</li><li>Lick ladder: take one short lick and play it in every position where it fits.</li></ul>'},
+  {type:'lick',title:'One phrase, two positions',over:'C',straight:true,tempo:92,notes:[[3,5,1],[4,5,1],[5,3,1],[4,5,1],[3,5,4],[4,8,1],[5,8,1],[5,12,1],[5,8,1],[4,8,4]],note:'C, E, G, E, C at fret 5, then the same notes an area higher, starting from G. Find it a third time around fret 12.'},
+  {type:'board',title:'Every C, E and G up to fret 15',pcs:C_TRI,root:0,lo:0,hi:15,flat:true,hint:'After fret 12 the five shapes start again.'},
+  {type:'prog',id:'pg8',title:'Backing: C, F, G, C',tempo:88,pattern:'long',bars:[[cgE],[pF],[gC],[cgE]]}
+ ],
+ missions:[
+  ['Chord ladder on G major, with a metronome or the loop.'],
+  ['Scale ladder on C major through all five positions.'],
+  ['Learn the phrase in both positions and find it a third time.'],
+  ['Solo over the loop and change position every four bars.']
+ ]}
+];
+
+const SPEED=[
+{n:1,title:'Clean before fast',key:'The method',
+ intro:'Speed is accuracy, repeated. This course gives you a trainer that raises the tempo for you, and a rule: you only go faster after you have played it clean.',
+ blocks:[
+  {type:'text',h:'The rule',html:'<ul><li>Find the tempo where you can play the exercise three times in a row with no mistakes. That is your clean tempo. Save it.</li><li>Practise from 10 bpm below it up to 10 above, then stop.</li><li>If your hand tenses or the notes blur, you are past your limit. Drop back and finish with a clean run.</li></ul>'},
+  {type:'lick',title:'Exercise 1: four fingers, four frets',over:'no chord',straight:true,tempo:80,notes:[[0,5,1],[0,6,1],[0,7,1],[0,8,1],[1,5,1],[1,6,1],[1,7,1],[1,8,1],[2,5,1],[2,6,1],[2,7,1],[2,8,1],[3,5,1],[3,6,1],[3,7,1],[3,8,1]],note:'One finger per fret, strict down-up picking. Continue across all six strings and come back down.'},
+  {type:'metro',id:'ms1',title:'Speed trainer',start:60,note:'Clicks are beats. Play two notes per click. When that is easy, play four.'}
+ ],
+ missions:[
+  ['Play exercise 1 with the trainer at 60, two notes per click, across all six strings.'],
+  ['Find your clean tempo for two notes per click and save it.'],
+  ['Set the trainer to add 4 bpm every 4 bars and ride it until it gets messy.'],
+  ['Try four notes per click at 60.']
+ ]},
+{n:2,title:'Alternate picking',key:'Down, up, and crossing strings',
+ intro:'Most speed problems are picking hand problems, and most of those happen at the moment you change string.',
+ blocks:[
+  {type:'text',h:'Small motion',html:'<p>The pick should travel only a few millimetres past the string. Move from the wrist, keep the forearm loose, and angle the pick slightly so it slices through instead of slapping flat against the string.</p>'},
+  {type:'lick',title:'Exercise 2: one string',over:'Am',straight:true,tempo:88,notes:[[5,5,1],[5,7,1],[5,8,1],[5,7,1],[5,5,1],[5,7,1],[5,8,1],[5,7,1]],note:'No string changes, so all your attention goes to even down-up strokes.'},
+  {type:'lick',title:'Exercise 3: one note on the next string',over:'Am',straight:true,tempo:88,notes:[[4,5,1],[4,6,1],[4,8,1],[5,5,1],[4,8,1],[4,6,1],[4,5,1],[3,7,1]],note:'The pick has to hop to a new string for a single note and come straight back. Loop it.'},
+  {type:'metro',id:'ms2',title:'Speed trainer',start:66}
+ ],
+ missions:[
+  ['Loop exercise 2 for a minute at an easy tempo, watching how far your pick travels.'],
+  ['Loop exercise 3 slowly. Start once with a downstroke and once with an upstroke.'],
+  ['Find and save your clean tempo for exercise 3 at four notes per click.'],
+  ['Use the trainer with +2 bpm every 4 bars on exercise 2.']
+ ]},
+{n:3,title:'Two hands, one moment',key:'Synchronisation',
+ intro:'A note only sounds clean if the finger lands and the pick strikes at the same instant. These drills fix the timing between your hands.',
+ blocks:[
+  {type:'lick',title:'Exercise 4: the spider',over:'no chord',straight:true,tempo:76,notes:[[0,5,1],[0,7,1],[0,6,1],[0,8,1],[1,5,1],[1,7,1],[1,6,1],[1,8,1],[2,5,1],[2,7,1],[2,6,1],[2,8,1],[3,5,1],[3,7,1],[3,6,1],[3,8,1]],note:'Fingers 1, 3, 2, 4. It breaks the habit of fingers moving in a row.'},
+  {type:'lick',title:'Exercise 5: bursts',over:'Am',straight:true,tempo:120,notes:[[5,5,1],[5,7,1],[5,8,1],[5,7,1],[5,5,4],[5,5,1],[5,7,1],[5,8,1],[5,7,1],[5,5,4]],note:'Four fast notes, then a long one. Short bursts at a tempo above your limit teach the hands what fast feels like without building tension.'},
+  {type:'metro',id:'ms3',title:'Speed trainer',start:60}
+ ],
+ missions:[
+  ['Play the spider across all six strings at 60, two notes per click.'],
+  ['Play the spider starting with an upstroke.'],
+  ['Play bursts with the trainer 20 bpm above your clean tempo.'],
+  ['Re-test your clean tempo for exercise 1 and save it if it went up.']
+ ]},
+{n:4,title:'Legato speed',key:'Let the fretting hand run',
+ intro:'Hammer-ons and pull-offs remove half the picking, so they are the quickest route to fast lines. The work is making every note the same volume.',
+ blocks:[
+  {type:'lick',title:'Exercise 6: trill',over:'Am',straight:true,tempo:100,notes:[[5,5,1],[5,8,1],[5,5,1],[5,8,1],[5,5,1],[5,7,1],[5,5,1],[5,7,1]],note:'Pick only the very first note. Everything after is hammered or pulled.'},
+  {type:'lick',title:'Exercise 7: three per string, descending',over:'Am',straight:true,tempo:96,notes:[[5,8,1],[5,7,1],[5,5,1],[4,8,1],[4,6,1],[4,5,1],[3,7,1],[3,5,1],[2,7,4]],note:'Pick the first note on each string and pull off the next two.'},
+  {type:'metro',id:'ms4',title:'Speed trainer',start:72}
+ ],
+ missions:[
+  ['Trill between frets 5 and 8 for thirty seconds without picking. Rest. Repeat with 5 and 7.'],
+  ['Learn exercise 7 and make the pulled notes as loud as the picked one.'],
+  ['Play exercise 7 backwards, ascending with hammer-ons.'],
+  ['Find and save your clean tempo for exercise 7.']
+ ]},
+{n:5,title:'Three notes per string',key:'The scale shape built for speed',
+ intro:'With three notes on every string the picking pattern repeats exactly, so the hands can stop thinking. Most fast scale runs you have heard use this layout.',
+ blocks:[
+  {type:'board',title:'A minor, three notes per string',dots:[[0,5,'A'],[0,7,'B'],[0,8,'C'],[1,5,'D'],[1,7,'E'],[1,8,'F'],[2,5,'G'],[2,7,'A'],[2,9,'B'],[3,5,'C'],[3,7,'D'],[3,9,'E'],[4,6,'F'],[4,8,'G'],[4,10,'A'],[5,7,'B'],[5,8,'C'],[5,10,'D']],lo:5,hi:10,hint:'Start on the orange A and play straight across. The hand shifts up one fret at the B string.'},
+  {type:'lick',title:'Exercise 8: the first three strings',over:'Am',straight:true,tempo:92,notes:[[0,5,1],[0,7,1],[0,8,1],[1,5,1],[1,7,1],[1,8,1],[2,5,1],[2,7,1],[2,9,4]],note:'Count in threes: one two three, one two three.'},
+  {type:'metro',id:'ms5',title:'Speed trainer',start:66,note:'Clicks are beats. Play three notes per click for this shape.'}
+ ],
+ missions:[
+  ['Play the whole shape up and down slowly, alternate picking.'],
+  ['Play it three notes per click with the trainer.'],
+  ['Play it with legato: pick once per string.'],
+  ['Find and save your clean tempo for the full shape.']
+ ]},
+{n:6,title:'Economy picking',key:'Fewer strokes, same notes',
+ intro:'When you move to a new string, keep the pick going in the direction it is already travelling. Two notes for one motion.',
+ blocks:[
+  {type:'text',h:'How it works',html:'<p>With three notes per string going up, pick down, up, down, then let that last downstroke carry on through to the next string. Coming back, the same thing happens with upstrokes. It feels like falling from one string to the next.</p>'},
+  {type:'lick',title:'Exercise 9: two strings',over:'Am',straight:true,tempo:92,notes:[[4,5,1],[4,6,1],[4,8,1],[5,5,1],[5,7,1],[5,8,1],[5,7,1],[5,5,1],[4,8,4]],note:'Down, up, down, then down again onto the high E string. On the way back, up, up across the strings.'},
+  {type:'text',h:'Sweeping is the same idea',html:'<p>A sweep is economy picking with one note per string. The Arpeggios course has two three-string sweeps in level 5. Practise them here with the trainer once exercise 9 feels natural.</p>'},
+  {type:'metro',id:'ms6',title:'Speed trainer',start:66}
+ ],
+ missions:[
+  ['Play exercise 9 very slowly, saying the pick directions out loud.'],
+  ['Play the three notes per string shape from level 5 with economy picking, ascending only.'],
+  ['Compare your clean tempo with alternate and with economy picking on exercise 9.'],
+  ['Play one of the sweeps from the Arpeggios course with the trainer.']
+ ]},
+{n:7,title:'Endurance without tension',key:'Staying loose',
+ intro:'Speed you can hold for two bars is not much use. Holding it for a minute means playing relaxed, and that is a skill you practise on purpose.',
+ blocks:[
+  {type:'text',h:'The tension check',html:'<p>While you play, check three places: picking shoulder, fretting thumb, jaw. If any is tight, slow down by 10 bpm and let it go. Press the strings only as hard as it takes to stop them buzzing. Most players use twice the force they need.</p>'},
+  {type:'lick',title:'Exercise 10: endurance loop',over:'Am',straight:true,tempo:100,notes:[[5,8,1],[5,7,1],[5,5,1],[4,8,1],[5,5,1],[5,7,1],[5,8,1],[5,7,1]],note:'Loop it without a break for one full minute at 80 percent of your clean tempo.'},
+  {type:'text',h:'The pyramid',html:'<p>Five runs: clean tempo minus 20, minus 10, clean tempo, minus 10, minus 20. Finishing slow tells your hands that slow and relaxed is the default.</p>'},
+  {type:'metro',id:'ms7',title:'Speed trainer',start:72}
+ ],
+ missions:[
+  ['Loop exercise 10 for one minute at an easy tempo, doing the tension check every few bars.'],
+  ['Do a tempo pyramid on exercise 10.'],
+  ['Tremolo pick one open string for thirty seconds, as lightly as you can.'],
+  ['Loop exercise 10 for two minutes without stopping.']
+ ]},
+{n:8,title:'Fast licks that sound like music',key:'Using the speed',
+ intro:'Exercises build the engine. These three licks put it into phrases you can use in a solo tonight.',
+ blocks:[
+  {type:'lick',title:'Run up to a bend',over:'Am',straight:true,tempo:100,notes:[[3,5,1],[3,7,1],[3,9,1],[4,6,1],[4,8,1],[4,10,1],[5,7,1],[5,8,1],[5,10,4,{b:2}]],note:'Three notes per string, ending on a whole step bend. The bend is the point. The run is how you get there.'},
+  {type:'lick',title:'Pentatonic sixes',over:'Am',straight:true,tempo:100,notes:[[5,8,1],[5,5,1],[4,8,1],[4,5,1],[3,7,1],[3,5,1],[4,8,1],[4,5,1],[3,7,1],[3,5,1],[2,7,1],[2,5,1],[3,7,1],[3,5,1],[2,7,1],[2,5,1],[2,7,4]],note:'Six notes down, step back two strings, six notes down again. Works with pull-offs or strict picking.'},
+  {type:'lick',title:'Fast then slow',over:'Am',straight:true,tempo:100,notes:[[5,5,1],[5,7,1],[5,8,1],[5,7,1],[5,5,1],[4,8,1],[4,6,1],[4,5,1],[3,7,8]],note:'Eight quick notes, then one long note with vibrato. Contrast is what makes speed exciting.'},
+  {type:'prog',id:'ps8',title:'Backing: A minor vamp',tempo:96,pattern:'four',bars:[[bAm7],[bAm7],[bDm7],[bAm7]]},
+  {type:'metro',id:'ms8',title:'Speed trainer',start:72}
+ ],
+ missions:[
+  ['Learn the run up to a bend and get the bend in tune at speed.'],
+  ['Learn pentatonic sixes.'],
+  ['Play fast then slow over the backing, once every four bars.'],
+  ['Solo over the vamp: three slow phrases for every fast one.']
+ ]}
+];
+
+function prep(levels,prefix){levels.forEach(l=>l.missions=l.missions.map((m,i)=>({id:prefix+l.n+'M'+(i+1),text:m[0]})));}
+prep(LEVELS,'L');prep(FRET,'F');prep(ARP,'A');prep(BLUES,'B');prep(COUNTRY,'C');prep(TRICKS,'T');prep(CAGED,'G');prep(SPEED,'S');
+const COURSES=[
+ {id:'jazz',name:'Jazz',hash:'level',levels:LEVELS,blurb:'Shell chords, the ii V I, comping, soloing over changes and substitutions. Includes the tune finder with 42 standards.'},
+ {id:'fret',name:'Fretboard',hash:'fretboard',levels:FRET,blurb:'Know every note on the neck. Octaves, intervals, CAGED, the major scale and keys by number, with note-finding quizzes.'},
+ {id:'arp',name:'Arpeggios',hash:'arpeggios',levels:ARP,blurb:'Triads, sevenths, ninths and diminished shapes, connecting them over chord changes, sweeps and picking patterns.'},
+ {id:'blues',name:'Blues',hash:'blues',levels:BLUES,blurb:'The 12 bars, the shuffle, major against minor, then three levels of soloing with a full chorus to learn note for note.'},
+ {id:'country',name:'Country',hash:'country',levels:COUNTRY,blurb:'Boom-chick rhythm, bass runs, Travis picking, chicken picking, country soloing and banjo rolls.'},
+ {id:'tricks',name:'Tricks and licks',hash:'tricks',levels:TRICKS,blurb:'Bends, vibrato, legato, double stops, sequences, tapping, pedal tones and a library of licks to steal.'},
+ {id:'caged',name:'CAGED',hash:'caged',levels:CAGED,blurb:'Five chord shapes that map the whole neck. Major, minor and seventh forms, with the scale, pentatonic and chord tones around each one.'},
+ {id:'speed',name:'Speed training',hash:'speed',levels:SPEED,blurb:'Ten exercises and a trainer that raises the tempo for you. Alternate, legato and economy picking, endurance and fast licks.'}
+];
+if(typeof module!=='undefined')module.exports={COURSES,DIFF,SONGS,parseBars,parseSymbol,shellPlan,shellOptions,chordAtBeat,ALL,LEVELS,validate,lickTab,swingBeat,boardNotes,OPEN,FLAT,SHARP};
 </script>
 
 <!-- APP: rendering, audio, state -->
@@ -620,6 +1553,8 @@ let state={level:1,done:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.done)state=s;}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 const $=id=>document.getElementById(id);
+const course=()=>COURSES.find(c=>c.id===state.course)||COURSES[0];
+const LV=()=>course().levels;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 // ---------- audio ----------
@@ -666,11 +1601,12 @@ function pluck(midi){
   const fade=Math.floor(sr*.08);for(let i=0;i<fade;i++)d[len-1-i]*=i/fade;
   return cache[midi]=b;
 }
-function note(midi,when,gain,stopAt){
+function note(midi,when,gain,stopAt,bend){
   const c=audio(),s=c.createBufferSource(),g=c.createGain();
   const smp=midi<40?dec.b[midi]:dec.g[midi];
   s.buffer=smp||pluck(midi);g.gain.value=gain==null?.5:gain;
   if(stopAt){g.gain.setValueAtTime(g.gain.value,stopAt);g.gain.linearRampToValueAtTime(0,stopAt+.05);}
+  if(bend){const t0=when||c.currentTime;s.playbackRate.setValueAtTime(1,t0+.04);s.playbackRate.linearRampToValueAtTime(Math.pow(2,bend/12),t0+.22);}
   s.connect(g);g.connect(smp?sampleBus:master);s.start(when||c.currentTime);
 }
 function strum(c,when,gain,short){
@@ -678,9 +1614,9 @@ function strum(c,when,gain,short){
   c.notes.forEach((n,i)=>note(n.midi,t+i*.016,gain==null?.42:gain,short?t+short:0));
 }
 function arp(c){const t=audio().currentTime;c.notes.forEach((n,i)=>note(n.midi,t+i*.33,.5));}
-function hat(when){
+function hat(when,gain,freq){
   const c=audio(),s=c.createBufferSource(),g=c.createGain(),hp=c.createBiquadFilter();
-  s.buffer=noiseBuf;hp.type='highpass';hp.frequency.value=6500;g.gain.value=.22;
+  s.buffer=noiseBuf;hp.type='highpass';hp.frequency.value=freq||6500;g.gain.value=gain||.22;
   s.connect(hp);hp.connect(g);g.connect(c.destination);s.start(when);
 }
 
@@ -706,15 +1642,16 @@ function chordCard(c){
 }
 const BOARDS=[];
 function boardSVG(b,bi){
-  const notes=boardNotes(b.pcs,b.lo,b.hi),names=b.flat?FLAT:SHARP;
+  const names=b.flat?FLAT:SHARP;
+  const notes=b.dots?b.dots.map((d,i)=>({s:d[0],f:d[1],midi:OPEN[d[0]]+d[1],pc:(OPEN[d[0]]+d[1])%12,label:d[2],hot:i===0})):boardNotes(b.pcs,b.lo,b.hi,b.strings);
   const FW=52,SY=24,L=34,T=16,nf=b.hi-b.lo+1,W=L+nf*FW+14,H=T+5*SY+34;
   let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(b.title)}">`;
   for(let i=0;i<6;i++)s+=`<line class="str" x1="${L}" y1="${T+i*SY}" x2="${L+nf*FW}" y2="${T+i*SY}"/><text class="lab" x="10" y="${T+i*SY+4}">${['e','B','G','D','A','E'][i]}</text>`;
   for(let i=0;i<=nf;i++)s+=`<line class="frt" x1="${L+i*FW}" y1="${T}" x2="${L+i*FW}" y2="${T+5*SY}"/>`;
-  for(let i=0;i<nf;i++)s+=`<text class="lab" x="${L+(i+.5)*FW}" y="${T+5*SY+22}" text-anchor="middle">${b.lo+i}</text>`;
+  for(let i=0;i<nf;i++)s+=`<text class="lab" x="${L+(i+.5)*FW}" y="${T+5*SY+22}" text-anchor="middle">${b.lo+i}</text>`.replace('class="lab"',[3,5,7,9,12].includes(b.lo+i)?'class="lab mk"':'class="lab"');
   notes.forEach(n=>{
-    const x=L+(n.f-b.lo+.5)*FW,y=T+(5-n.s)*SY,nm=names[n.pc];
-    s+=`<g class="dot${n.pc===b.root?' r':''}" data-m="${n.midi}" tabindex="0" role="button" aria-label="Play ${nm}"><circle cx="${x}" cy="${y}" r="10"/><text x="${x}" y="${y+3.4}">${nm}</text></g>`;
+    const x=L+(n.f-b.lo+.5)*FW,y=T+(5-n.s)*SY,nm=n.label||names[n.pc];
+    s+=`<g class="dot${(b.dots?n.hot:n.pc===b.root)?' r':''}" data-m="${n.midi}" tabindex="0" role="button" aria-label="Play ${nm}"><circle cx="${x}" cy="${y}" r="10"/><text x="${x}" y="${y+3.4}">${nm}</text></g>`;
   });
   return s+'</svg>';
 }
@@ -727,38 +1664,117 @@ function blockHTML(b){
   if(b.type==='prog'){
     PROGS[b.id]=b;
     const bars=b.bars.map((bar,i)=>`<div class="bar" data-bar="${i}">${bar.map((c,j)=>`<button type="button" data-strum="${c.id}" data-half="${j}">${esc(c.show)}</button>`).join('')}</div>`).join('');
-    return `<section class="block"><div class="prog" data-prog="${b.id}"><p class="ttl">${b.title}</p>${b.note?`<p class="hint">${b.note}</p>`:''}<div class="bars">${bars}</div><div class="ctl"><button class="play" type="button" data-play="${b.id}">Play</button><label>Tempo <input type="range" id="tempo-${b.id}" min="50" max="200" step="2" value="${b.tempo}"><output id="out-${b.id}">${b.tempo} bpm</output></label><label>Rhythm <select id="pat-${b.id}"><option value="long"${b.pattern==='long'?' selected':''}>One strum per chord</option><option value="charleston"${b.pattern==='charleston'?' selected':''}>Charleston</option><option value="four"${b.pattern==='four'?' selected':''}>Four to the bar</option></select></label><label><input type="checkbox" id="mute-${b.id}"> Mute chords</label></div></div></section>`;
+    return `<section class="block"><div class="prog" data-prog="${b.id}"><p class="ttl">${b.title}</p>${b.note?`<p class="hint">${b.note}</p>`:''}<div class="bars">${bars}</div><div class="ctl"><button class="play" type="button" data-play="${b.id}">Play</button><label>Tempo <input type="range" id="tempo-${b.id}" min="50" max="200" step="2" value="${b.tempo}"><output id="out-${b.id}">${b.tempo} bpm</output></label><label>Rhythm <select id="pat-${b.id}"><option value="long"${b.pattern==='long'?' selected':''}>One strum per chord</option><option value="charleston"${b.pattern==='charleston'?' selected':''}>Charleston</option><option value="four"${b.pattern==='four'?' selected':''}>Four to the bar</option><option value="boomchick"${b.pattern==='boomchick'?' selected':''}>Boom-chick</option></select></label><label><input type="checkbox" id="mute-${b.id}"> Mute chords</label></div></div></section>`;
   }
   if(b.type==='board'){
     const bi=BOARDS.push(b)-1;
-    return `<section class="block"><div class="board"><div class="ttl"><span>${b.title}</span><button class="mini" type="button" data-run="${bi}">Play it</button><span class="hint">Orange is the root. Numbers are frets.</span></div>${boardSVG(b,bi)}</div></section>`;
+    return `<section class="block"><div class="board"><div class="ttl"><span>${b.title}</span><button class="mini" type="button" data-run="${bi}">Play it</button><span class="hint">${b.hint||'Orange is the root. Numbers are frets.'}</span></div>${boardSVG(b,bi)}</div></section>`;
   }
   if(b.type==='lick'){
     const li=LICKS.push(b)-1;
     return `<section class="block"><div class="board lick"><div class="ttl"><span>${b.title}</span><button class="mini" type="button" data-lick="${li}">Play it</button><span class="hint">Over ${esc(b.over)}</span></div><pre>${esc(lickTab(b.notes))}</pre>${b.note?`<p class="hint">${b.note}</p>`:''}</div></section>`;
   }
+  if(b.type==='quiz')return `<section class="block">${quizHTML(b)}</section>`;
+  if(b.type==='metro')return `<section class="block">${metroHTML(b)}</section>`;
   return '';
 }
+// ---------- speed trainer (metronome that speeds up) ----------
+const METROS={};let metro=null;
+function metroHTML(b){
+  METROS[b.id]=b;
+  const best=(state.best||{})[b.id],st=best?Math.max(40,best-10):b.start,on=metro&&metro.id===b.id;
+  return `<div class="board metro" id="metro-${b.id}"><div class="ttl"><span>${b.title||'Speed trainer'}</span><span class="score">${best?'Your clean tempo: '+best+' bpm':'No clean tempo saved yet'}</span></div><div class="mrow"><span class="bpm" id="mbpm-${b.id}">${on?metro.bpm:st}</span><span class="hint">bpm</span><button class="play${on?' on':''}" type="button" data-metro="${b.id}">${on?'Stop':'Start'}</button><button class="mini" type="button" data-msave="${b.id}">Save as my clean tempo</button></div><div class="ctl"><label>Start at <input type="range" id="ms-${b.id}" min="40" max="220" step="2" value="${st}"><output id="mso-${b.id}">${st} bpm</output></label><label>Add <select id="mi-${b.id}"><option value="0">0</option><option value="2">2</option><option value="4" selected>4</option><option value="6">6</option><option value="10">10</option></select> bpm</label><label>every <select id="me-${b.id}"><option value="2">2 bars</option><option value="4" selected>4 bars</option><option value="8">8 bars</option></select></label></div><p class="hint">${b.note||'Clicks are beats, with a lower click on beat 1. Play two notes per click, then four.'} Stop at the last tempo you played clean and save it.</p></div>`;
+}
+function stopMetro(){
+  if(!metro)return;clearInterval(metro.timer);metro.outs.forEach(clearTimeout);
+  const id=metro.id;metro=null;
+  const btn=document.querySelector(`[data-metro="${id}"]`);if(btn){btn.classList.remove('on');btn.textContent='Start';}
+}
+function startMetro(id){
+  const was=metro&&metro.id;stopMetro();stopProg();if(was===id)return;
+  const c=audio();
+  metro={id,bpm:+$('ms-'+id).value,beat:0,next:c.currentTime+.1,outs:[]};
+  const btn=document.querySelector(`[data-metro="${id}"]`);btn.classList.add('on');btn.textContent='Stop';
+  $('mbpm-'+id).textContent=metro.bpm;
+  const tick=()=>{
+    while(metro&&metro.next<c.currentTime+.18){
+      const inc=+$('mi-'+id).value,every=+$('me-'+id).value*4;
+      if(metro.beat&&metro.beat%every===0&&inc){
+        metro.bpm=Math.min(240,metro.bpm+inc);const shown=metro.bpm;
+        metro.outs.push(setTimeout(()=>{const e=$('mbpm-'+id);if(e&&metro)e.textContent=shown;},Math.max(0,(metro.next-c.currentTime)*1000)));
+      }
+      if(metro.beat%4===0)hat(metro.next,.6,2500);else hat(metro.next,.3,7000);
+      metro.next+=60/metro.bpm;metro.beat++;
+    }
+  };
+  metro.timer=setInterval(tick,30);tick();
+}
+// ---------- fretboard quiz ----------
+const QZ={};
+const SN=['low E','A','D','G','B','high E'];
+function newQ(st){
+  const c=st.cfg;let s,f,pc,k=0;
+  do{s=c.strings[Math.floor(Math.random()*c.strings.length)];f=c.lo+Math.floor(Math.random()*(c.hi-c.lo+1));pc=(OPEN[s]+f)%12;k++;}
+  while(k<200&&((c.naturals&&!NAT.includes(pc))||(st.q&&st.q.s===s&&st.q.pc===pc)));
+  st.q={s,f,pc,name:NAT.includes(pc)?FLAT[pc]:(Math.random()<.5?FLAT:SHARP)[pc]};
+}
+function quizHTML(b){
+  const st=QZ[b.id]||(QZ[b.id]={right:0,total:0,streak:0,msg:'',ok:true,last:null,q:null});
+  st.cfg=b;if(!st.q)newQ(st);
+  const FW=42,SY=26,L=34,T=14,nf=b.hi-b.lo+1,W=L+nf*FW+10,H=T+5*SY+34;
+  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Fretboard">`;
+  for(let i=0;i<6;i++)s+=`<g class="${b.strings.includes(5-i)?'':'dim'}"><line class="str" x1="${L}" y1="${T+i*SY}" x2="${L+nf*FW}" y2="${T+i*SY}"/><text class="lab" x="10" y="${T+i*SY+4}">${['e','B','G','D','A','E'][i]}</text></g>`;
+  for(let i=0;i<=nf;i++)s+=`<line class="frt" x1="${L+i*FW}" y1="${T}" x2="${L+i*FW}" y2="${T+5*SY}"/>`;
+  for(let i=0;i<nf;i++)s+=`<text class="lab${[3,5,7,9,12].includes(b.lo+i)?' mk':''}" x="${L+(i+.5)*FW}" y="${T+5*SY+22}" text-anchor="middle">${b.lo+i}</text>`;
+  const xy=(st,f)=>[L+(f-b.lo+.5)*FW,T+(5-st)*SY];
+  if(b.mode==='find'){
+    for(const str of b.strings)for(let f=b.lo;f<=b.hi;f++){const [x,y]=xy(str,f);
+      s+=`<g class="tap" data-qz="${b.id}|${str}|${f}" role="button" tabindex="0" aria-label="${SN[str]} string fret ${f}"><rect x="${x-FW/2}" y="${y-SY/2}" width="${FW}" height="${SY}"/><circle cx="${x}" cy="${y}" r="4"/></g>`;}
+    if(st.last){const [x,y]=xy(st.last.s,st.last.f);s+=`<g class="mark${st.last.ok?'':' bad'}"><circle cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y+3.4}">${st.last.name}</text></g>`;}
+  }else{
+    const [x,y]=xy(st.q.s,st.q.f);
+    s+=`<g class="dot r" data-m="${OPEN[st.q.s]+st.q.f}" role="button" tabindex="0" aria-label="Play the note"><circle cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y+3.4}">?</text></g>`;
+  }
+  s+='</svg>';
+  const ask=b.mode==='find'?`Find <b>${st.q.name}</b> on the <b>${SN[st.q.s]}</b> string`:`Which note is the orange dot?`;
+  const pcs=b.naturals?NAT:[0,1,2,3,4,5,6,7,8,9,10,11];
+  const btns=b.mode==='name'?`<div class="seg small" role="group" aria-label="Answer">${pcs.map(pc=>`<button type="button" data-qa="${b.id}|${pc}">${NAT.includes(pc)?FLAT[pc]:SHARP[pc]+'/'+FLAT[pc]}</button>`).join('')}</div>`:'';
+  return `<div class="board quiz" id="quiz-${b.id}"><div class="ttl"><span>${b.title}</span><span class="score">${st.right} right of ${st.total} · streak ${st.streak}</span></div><p class="ask">${ask}</p>${s}${btns}<p class="fb ${st.ok?'ok':'no'}" aria-live="polite">${st.msg}</p></div>`;
+}
+function quizAnswer(id,ok,msg,last){
+  const st=QZ[id];st.total++;st.ok=ok;st.msg=msg;st.last=last||null;
+  if(ok){st.right++;st.streak++;newQ(st);}else st.streak=0;
+  $('quiz-'+id).outerHTML=quizHTML(st.cfg);
+}
 function render(){
-  stopProg();
-  const total=LEVELS.reduce((a,l)=>a+l.missions.length,0),did=Object.keys(state.done).filter(k=>state.done[k]).length;
+  stopProg();stopMetro();
+  const cs=course();
+  state.level=Math.min(LV().length,Math.max(1,state.level|0||1));
+  const count=c=>c.levels.reduce((a,l)=>a+l.missions.filter(m=>state.done[m.id]).length,0),size=c=>c.levels.reduce((a,l)=>a+l.missions.length,0);
+  const total=size(cs),did=count(cs);
+  document.body.classList.toggle('home',state.view==='home');
+  $('courses').innerHTML=`<button type="button" class="hm" data-home="1"><span class="cn">← All styles</span><span class="cd">Start screen</span></button>`+COURSES.map(c=>`<button type="button" data-course="${c.id}" ${c.id===cs.id?'aria-current="true"':''}><span class="cn">${c.name}</span><span class="cd">${count(c)}/${size(c)} done</span></button>`).join('');
   $('meterBar').style.width=(did/total*100)+'%';
-  $('meterTxt').textContent=`${did} of ${total} missions done`;
+  $('meterTxt').textContent=`${did} of ${total} missions done in ${cs.name}`;
   const nx=nextMission();
-  $('nextWhat').textContent=nx?`Level ${nx.l.n}: ${nx.m.text}`:'Everything is ticked. Go learn a tune.';
+  $('nextWhat').textContent=nx?`${cs.name}, level ${nx.l.n}: ${nx.m.text}`:'Everything in this course is ticked. Pick another one.';
   $('nextGo').style.display=nx?'':'none';
-  const inShell=state.view==='shell';
-  $('rail').innerHTML=`<span class="side">Start here</span><button type="button" data-view="shell" ${inShell?'aria-current="true"':''}><span class="n">00</span><span class="t">Shell voicings</span><span class="d">+ songs</span></button><span class="side">Track listing</span>`+LEVELS.map(l=>{
+  const inShell=state.view==='shell'&&cs.id==='jazz';
+  $('rail').innerHTML=(cs.id==='jazz'?`<span class="side">Start here</span><button type="button" data-view="shell" ${inShell?'aria-current="true"':''}><span class="n">00</span><span class="t">Shell voicings</span><span class="d">+ songs</span></button>`:'')+`<span class="side">${cs.name} levels</span>`+LV().map(l=>{
     const d=l.missions.filter(m=>state.done[m.id]).length;
     return `<button type="button" data-level="${l.n}" ${l.n===state.level&&!inShell?'aria-current="true"':''} class="${d===l.missions.length?'full':''}"><span class="n">${String(l.n).padStart(2,'0')}</span><span class="t">${l.title}</span><span class="d">${d}/${l.missions.length}</span></button>`;
   }).join('');
   BOARDS.length=0;LICKS.length=0;
+  if(state.view==='home'){
+    $('main').innerHTML=`<div class="lvl-head"><span class="k">Start here</span><h2>Choose a style</h2><p>Eight courses, eight levels each, every level split into five-minute missions. Your progress is kept separately for each one, so switch whenever you like.</p></div><div class="home-grid">${COURSES.map(c=>{const d=count(c),t=size(c);return `<button type="button" class="gcard" data-course="${c.id}"><span class="gn">${c.name}</span><span class="gb">${c.blurb}</span><span class="gm">${c.levels.length} levels · ${d} of ${t} missions done<span class="gbar"><i style="width:${d/t*100}%"></i></span></span><span class="gg">${d?'Continue':'Start'} →</span></button>`;}).join('')}</div>`;
+    return;
+  }
   if(inShell){renderShell();return;}
-  const l=LEVELS[state.level-1];
-  $('main').innerHTML=`<div class="lvl-head"><span class="k">Level ${l.n} of ${LEVELS.length} · ${l.key}</span><h2>${l.title}</h2><p>${l.intro}</p></div>`+
+  const l=LV()[state.level-1];
+  $('main').innerHTML=`<div class="lvl-head"><span class="k">${cs.name} · Level ${l.n} of ${LV().length} · ${l.key}</span><h2>${l.title}</h2><p>${l.intro}</p></div>`+
     l.blocks.map(blockHTML).join('')+
     `<section class="missions" id="missions"><h3>Missions</h3><p class="hint">Five minutes each. One a day is plenty.</p>${l.missions.map(m=>`<div class="mis${state.done[m.id]?' done':''}"><input type="checkbox" id="${m.id}" ${state.done[m.id]?'checked':''} aria-label="Done"><label class="tx" for="${m.id}">${m.text}</label><button class="mini" type="button" data-timer="${m.id}">5 min</button></div>`).join('')}</section>`+
-    `<div class="navrow">${l.n>1?`<button type="button" data-level="${l.n-1}">← Level ${l.n-1}</button>`:'<span></span>'}${l.n<LEVELS.length?`<button type="button" data-level="${l.n+1}">Level ${l.n+1} →</button>`:''}</div>`+
+    `<div class="navrow">${l.n>1?`<button type="button" data-level="${l.n-1}">← Level ${l.n-1}</button>`:'<span></span>'}${l.n<LV().length?`<button type="button" data-level="${l.n+1}">Level ${l.n+1} →</button>`:''}</div>`+
     `<p class="foot">Your ticks are saved in this browser only. No sound on an iPhone? Flip the silent switch off and turn the volume up.</p>`;
 }
 // ---------- shell voicings section ----------
@@ -822,18 +1838,24 @@ function renderShell(){
   $('main').innerHTML=`<div class="lvl-head"><span class="k">Start here · Step ${n+1} of ${STEPS.length}</span><h2>Shell voicings</h2><p>The smallest chords in jazz and the only ones you need to play a whole tune. Six short steps, guitar in hand.</p></div><div class="steps" role="tablist">${STEPS.map((t,i)=>`<button type="button" data-step="${i}" ${i===n?'aria-current="true"':''}><b>${i+1}</b>${t}</button>`).join('')}</div>`+stepHTML(n)+`<div class="navrow">${n>0?`<button type="button" data-step="${n-1}">← ${STEPS[n-1]}</button>`:'<span></span>'}${n<STEPS.length-1?`<button type="button" data-step="${n+1}">Next: ${STEPS[n+1]} →</button>`:`<button type="button" data-level="1">On to level 1 →</button>`}</div>`;
 }
 function goShell(step){
-  state.view='shell';if(step!=null)state.shellStep=step;save();render();
+  state.course='jazz';state.view='shell';if(step!=null)state.shellStep=step;save();render();
   try{history.replaceState(null,'','#shell-voicings');}catch(e){}
   document.querySelector('.wrap').scrollIntoView({behavior:'smooth',block:'start'});
 }
+function goCourse(id){
+  state.lv=state.lv||{};state.lv[course().id]=state.level;
+  state.course=id;state.view='level';state.level=state.lv[id]||1;save();render();
+  try{history.replaceState(null,'','#'+course().hash+'-'+state.level);}catch(e){}
+}
 function nextMission(){
-  for(const l of LEVELS)for(const m of l.missions)if(!state.done[m.id])return {l,m};
+  for(const l of LV())for(const m of l.missions)if(!state.done[m.id])return {l,m};
   return null;
 }
-function findMission(id){for(const l of LEVELS)for(const m of l.missions)if(m.id===id)return {l,m};}
+function findMission(id){for(const c of COURSES)for(const l of c.levels)for(const m of l.missions)if(m.id===id)return {c,l,m};}
 function go(n,scrollTo){
-  state.view='level';state.level=Math.min(LEVELS.length,Math.max(1,n));save();render();
-  try{history.replaceState(null,'','#level-'+state.level);}catch(e){}
+  state.view='level';state.level=Math.min(LV().length,Math.max(1,n));
+  state.lv=state.lv||{};state.lv[course().id]=state.level;save();render();
+  try{history.replaceState(null,'','#'+course().hash+'-'+state.level);}catch(e){}
   const el=scrollTo?$(scrollTo):document.querySelector('.wrap');
   if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -848,7 +1870,7 @@ function stopProg(){
   player=null;
 }
 function startProg(id){
-  const was=player&&player.id;stopProg();if(was===id)return;
+  const was=player&&player.id;stopProg();stopMetro();if(was===id)return;
   const p=PROGS[id],c=audio(),beats=[];
   p.bars.forEach((bar,bi)=>{for(let k=0;k<4;k++){const h=chordAtBeat(bar.length,k);beats.push({c:bar[h],bar:bi,half:h});}});
   player={id,beats,beat:-4,next:c.currentTime+.12,outs:[]};
@@ -873,6 +1895,7 @@ function beat(b,t,spb){
   if(!$('mute-'+id).checked){
     const pat=$('pat-'+id).value;
     if(pat==='four')strum(cur.c,t,.3,spb*.55);
+    else if(pat==='boomchick'){if(k===1||k===3)strum(cur.c,t,.34,spb*.45);}
     else if(pat==='long'){if(k===0||cur.c!==prev.c)strum(cur.c,t,.4,spb*(k===0&&nxt&&beats[(b+2)%beats.length].c===cur.c?3.6:1.8));}
     else{if(k===0)strum(cur.c,t,.38,spb*.5);if(k===1)strum(nxt.c,t+spb*2/3,.38,spb*1.6);}
   }
@@ -885,13 +1908,19 @@ function beat(b,t,spb){
   },Math.max(0,(t-c.currentTime)*1000)));
 }
 function runBoard(b){
-  const seen={},ms=boardNotes(b.pcs,b.lo,b.hi).map(n=>n.midi).filter(m=>seen[m]?0:seen[m]=1).sort((a,z)=>a-z);
+  if(b.dots){const t=audio().currentTime+.05;b.dots.forEach((d,i)=>note(OPEN[d[0]]+d[1],t+i*.5,.5));return;}
+  const seen={},ms=boardNotes(b.pcs,b.lo,b.hi,b.strings).map(n=>n.midi).filter(m=>seen[m]?0:seen[m]=1).sort((a,z)=>a-z);
   const seq=ms.concat(ms.slice(0,-1).reverse()),t=audio().currentTime+.05;
   seq.forEach((m,i)=>note(m,t+swingBeat(i)*.42,.5));
 }
 function runLick(l){
-  const t=audio().currentTime+.05,spb=60/104;let e=0;
-  l.notes.forEach(n=>{note(OPEN[n[0]]+n[1],t+swingBeat(e)*spb,.55);e+=n[2];});
+  const t=audio().currentTime+.05,spb=60/(l.tempo||104);let e=0;
+  l.notes.forEach(n=>{
+    const o=n[3]||{},w=t+(l.straight?e/2:swingBeat(e))*spb;
+    if(o.x)note(OPEN[n[0]]+n[1],w,.45,w+.012);else note(OPEN[n[0]]+n[1],w,.55,0,o.b);
+    if(o.d)note(OPEN[o.d[0]]+o.d[1],w,.5);
+    e+=n[2];
+  });
 }
 
 // ---------- 5 minute timer ----------
@@ -900,7 +1929,7 @@ function startTimer(id){
   stopTimer();const f=findMission(id);if(!f)return;
   audio();
   tm={id,end:Date.now()+5*60*1000,iv:setInterval(drawTimer,500)};
-  $('timerTx').textContent=`Level ${f.l.n}: ${f.m.text}`;$('timer').classList.add('show');drawTimer();
+  $('timerTx').textContent=`${f.c.name}, level ${f.l.n}: ${f.m.text}`;$('timer').classList.add('show');drawTimer();
 }
 function drawTimer(){
   if(!tm)return;
@@ -916,10 +1945,29 @@ function hitDot(g){
   const card=g.closest('.chord');if(card&&g.dataset.say)card.querySelector('.said').textContent=g.dataset.say;
 }
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-m],[data-strum],[data-arp],[data-play],[data-level],[data-run],[data-lick],[data-timer],[data-view],[data-step],[data-morph],[data-froot],[data-fq],[data-song],[data-own]');
+  const t=e.target.closest('[data-m],[data-strum],[data-arp],[data-play],[data-level],[data-run],[data-lick],[data-timer],[data-view],[data-step],[data-morph],[data-froot],[data-fq],[data-song],[data-own],[data-course],[data-qz],[data-qa],[data-home],[data-metro],[data-msave]');
   if(!t)return;
   const d=t.dataset;
-  if(d.m)hitDot(t);
+  if(d.qz){
+    const [id,s,f]=d.qz.split('|'),st=QZ[id],midi=OPEN[+s]+ +f,pc=midi%12;
+    note(midi);
+    const ok=+s===st.q.s&&pc===st.q.pc,nm=ok?st.q.name:FLAT[pc];
+    quizAnswer(id,ok,ok?`Yes, that is ${nm}.`:`That one is ${nm}. Try again.`,{s:+s,f:+f,ok,name:nm});
+  }
+  else if(d.qa){
+    const [id,pc]=d.qa.split('|'),st=QZ[id],ok=+pc===st.q.pc,nm=NAT.includes(st.q.pc)?FLAT[st.q.pc]:SHARP[st.q.pc]+'/'+FLAT[st.q.pc];
+    note(OPEN[st.q.s]+st.q.f);
+    quizAnswer(id,ok,ok?`Yes, ${nm} on the ${SN[st.q.s]} string, fret ${st.q.f}.`:'Not that one. Count from the nearest landmark and try again.');
+  }
+  else if(d.home){stopProg();state.view='home';save();render();try{history.replaceState(null,'','#home');}catch(e){}document.querySelector('.sleeve').scrollIntoView({behavior:'smooth',block:'start'});}
+  else if(d.metro)startMetro(d.metro);
+  else if(d.msave){
+    const id=d.msave,bpm=metro&&metro.id===id?metro.bpm:+$('ms-'+id).value;
+    state.best=state.best||{};state.best[id]=bpm;save();stopMetro();
+    $('metro-'+id).outerHTML=metroHTML(METROS[id]);
+  }
+  else if(d.course){goCourse(d.course);document.querySelector('.courses').scrollIntoView({behavior:'smooth',block:'start'});}
+  else if(d.m)hitDot(t);
   else if(d.strum){const c=ALL[+d.strum];strum(c);const card=t.closest('.chord');if(card)card.querySelector('.said').textContent=c.notes.map(n=>n.name).join(' ');}
   else if(d.arp)arp(ALL[+d.arp]);
   else if(d.play)startProg(d.play);
@@ -957,11 +2005,12 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('input',e=>{
   const el=e.target;
   if(el.id==='songSearch'){sv.query=el.value;$('songList').innerHTML=songListHTML();return;}
+  if(el.id.startsWith('ms-')){const id=el.id.slice(3);$('mso-'+id).textContent=el.value+' bpm';if(!metro||metro.id!==id)$('mbpm-'+id).textContent=el.value;else metro.bpm=+el.value;return;}
   if(el.id.startsWith('tempo-'))$('out-'+el.id.slice(6)).textContent=el.value+' bpm';
 });
 document.addEventListener('change',e=>{
   const el=e.target;
-  if(/^L\dM\d$/.test(el.id)){
+  if(/^[A-Z]\dM\d$/.test(el.id)){
     state.done[el.id]=el.checked;save();
     if(tm&&tm.id===el.id&&el.checked)stopTimer();
     const y=window.scrollY;render();window.scrollTo(0,y);
@@ -974,14 +2023,15 @@ $('nextGo').addEventListener('click',()=>{
 $('timerStop').addEventListener('click',stopTimer);
 $('timerDone').addEventListener('click',()=>{
   if(!tm)return;const f=findMission(tm.id);state.done[tm.id]=true;save();stopTimer();
-  if(f.l.n===state.level){const y=window.scrollY;render();window.scrollTo(0,y);}else render();
+  {const y=window.scrollY;render();window.scrollTo(0,y);}
 });
-addEventListener('hashchange',()=>{if(location.hash==='#shell-voicings'&&state.view!=='shell'){state.view='shell';save();render();return;}const m=/^#level-(\d)$/.exec(location.hash);if(m&&+m[1]!==state.level){state.level=+m[1];save();render();}});
+addEventListener('hashchange',()=>{if(location.hash==='#shell-voicings'&&state.view!=='shell'){state.view='shell';save();render();return;}const m=/^#([a-z]+)-(\d)$/.exec(location.hash),c=m&&COURSES.find(x=>x.hash===m[1]);if(c&&(c.id!==course().id||+m[2]!==state.level)){state.course=c.id;state.view='level';state.level=+m[2];save();render();}});
 
 function boot(d){
   if(d&&d.done)state=d;
-  const m=/^#level-(\d)$/.exec(location.hash);if(m){state.view='level';state.level=Math.min(LEVELS.length,Math.max(1,+m[1]));}
-  if(location.hash==='#shell-voicings')state.view='shell';
+  const m=/^#([a-z]+)-(\d)$/.exec(location.hash),c=m&&COURSES.find(x=>x.hash===m[1]);if(c){state.course=c.id;state.view='level';state.level=+m[2];}
+  else if(location.hash!=='#shell-voicings')state.view='home';
+  if(location.hash==='#shell-voicings'){state.course='jazz';state.view='shell';}
   render();
 }
 (function(){
